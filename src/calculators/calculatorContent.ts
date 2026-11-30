@@ -780,7 +780,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
 
   "savings-calculator": {
     slug: "savings-calculator",
-    metaTitle: "Savings Calculator | Estimate Savings Growth",
+    metaTitle: "UK Savings Calculator | AER, Monthly Deposits & Growth Chart",
     metaDescription:
       "Estimate future savings from a starting balance, monthly deposits, interest-rate assumption, and time period. Projection only, not financial advice.",
     whatItDoes: [
@@ -795,21 +795,21 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
       "Read the result as an estimate based on your inputs, then adjust the rate, deposit, or time period to compare scenarios."
     ],
     methodology: [
-      "The calculator converts the user-entered annual interest rate into a monthly rate by dividing by 12.",
+      "For a nominal annual rate, monthly rate = annual decimal rate ÷ 12. For AER, monthly rate = (1 + annual decimal rate)^(1/12) − 1.",
       "For each month, it applies interest to the current balance and then adds the monthly deposit.",
       "Total deposits equal starting savings plus all monthly deposits over the projection period.",
       "Estimated interest equals estimated final balance minus total deposits, rounded for display."
     ],
     example: {
-      scenario: "Start with €1,000, deposit €100 per month, assume 3% annual interest for 5 years.",
+      scenario: "Start with £1,000, deposit £100 per month, assume a 3% nominal annual rate for 5 years.",
       steps: [
         "Time period = 5 years × 12 = 60 months",
-        "Total deposits = €1,000 + (€100 × 60) = €7,000",
+        "Total deposits = £1,000 + (£100 × 60) = £7,000",
         "Monthly interest rate = 3% ÷ 12 = 0.25%",
-        "Apply monthly interest, then add each €100 deposit"
+        "Apply monthly interest, then add each £100 deposit"
       ],
       result:
-        "The estimated final balance is about €7,626.29, including about €626.29 of estimated interest above deposits."
+        "The estimated final balance is about £7,626.29, including about £626.29 of estimated interest above deposits."
     },
     mistakesOrLimitations: [
       "Savings rates may change and bonus rates or promotional terms may expire.",
@@ -820,6 +820,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
     disclaimer:
       "This savings calculator is a projection based on your inputs and is not financial advice. Check provider terms and consider tax, inflation, fees, and your own circumstances.",
     faqs: [
+      { question: "Should I choose AER or a nominal annual rate?", answer: "Choose AER when entering a quoted Annual Equivalent Rate. AER includes annual compounding. A nominal annual rate is divided by 12 in this monthly model, so the same numerical rate can give a different result." },
       { question: "Is this a guaranteed savings forecast?", answer: "No. It is an estimate based on your inputs. Actual savings outcomes can vary because interest rates, fees, tax, inflation, withdrawals, provider rules, and compounding practices can differ." },
       { question: "Does the calculator include tax or inflation?", answer: "No. It shows nominal savings growth before any tax, inflation adjustment, account fees, or other deductions unless those effects are reflected in the rate you enter." },
       { question: "When are deposits added?", answer: "The calculation applies monthly interest first and then adds the monthly deposit. Some providers may credit interest or accept deposits on a different schedule." },
@@ -1699,7 +1700,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
 
   "salary-to-hourly-calculator": {
     slug: "salary-to-hourly-calculator",
-    metaTitle: "Hourly Wage Calculator from Annual Salary",
+    metaTitle: "UK Salary to Hourly Calculator | Gross Pay & Weekly Hours",
     metaDescription:
       "Convert annual salary into an estimated hourly wage using hours per week and weeks worked per year.",
     whatItDoes: [
@@ -1716,7 +1717,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
     methodology: [
       "Annual hours = hours per week × weeks per year.",
       "Hourly wage = annual salary ÷ annual hours.",
-      "The calculator returns a numeric hourly rate rounded to 2 decimal places."
+      "The calculator displays the gross hourly equivalent in pounds, rounded to 2 decimal places."
     ],
     example: {
       scenario: "A £52,000 annual salary with 40 hours per week and 52 weeks per year.",
@@ -1760,7 +1761,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
 
   "hourly-to-salary-calculator": {
     slug: "hourly-to-salary-calculator",
-    metaTitle: "Hourly to Salary Calculator",
+    metaTitle: "UK Hourly to Salary Calculator | Weekly, Monthly & Annual Pay",
     metaDescription:
       "Convert an hourly wage into weekly, monthly, and annual salary estimates from your working schedule.",
     whatItDoes: [

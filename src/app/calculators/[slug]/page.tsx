@@ -13,6 +13,7 @@ import { LoanArticle } from "@/components/calculators/LoanArticle";
 import { RetirementArticle } from "@/components/calculators/RetirementArticle";
 import { PercentageGuide } from "@/components/calculators/PercentageGuide";
 import { EverydayMoneyGuide } from "@/components/calculators/EverydayMoneyGuide";
+import { PayAndSavingsGuide } from "@/components/calculators/PayAndSavingsGuide";
 
 type CalculatorPageProps = {
   params: {
@@ -57,6 +58,7 @@ export default function CalculatorEnginePage({
       <CalculatorClient slug={params.slug} />
       {params.slug === "percentage-calculator" ? <PercentageGuide /> : null}
       <EverydayMoneyGuide slug={params.slug} />
+      <PayAndSavingsGuide slug={params.slug} />
       {params.slug === "investment-calculator" ? <InvestmentArticle /> : null}
       {params.slug === "amortization-calculator" ? <AmortizationArticle /> : null}
       {params.slug === "compound-interest-calculator" ? <CompoundInterestArticle /> : params.slug === "income-tax-calculator" ? <IncomeTaxArticle /> : params.slug === "mortgage-calculator" ? <MortgageArticle /> : params.slug === "loan-calculator" ? <LoanArticle /> : params.slug === "retirement-calculator" ? <RetirementArticle /> : <CalculatorPageSections slug={params.slug} />}

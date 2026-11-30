@@ -38,9 +38,10 @@ async function checkLayoutAndCapture(page, name) {
   const chart = page.locator("section[aria-label]").filter({ has: page.locator('[role="img"]') });
   await chart.first().waitFor();
   const image = chart.first().getByRole("img");
-  assert.ok((await image.getAttribute("aria-label"))?.length > 20, "Chart needs a textual description.");
+  const description = await image.evaluate((element) => element.getAttribute("aria-label") || (element.getAttribute("aria-labelledby") || "").split(/\s+/).map((id) => document.getElementById(id)?.textContent || "").join(" "));
+  assert.ok(description.length > 20, "Chart needs a textual description.");
   assert.equal(await page.getByRole("heading", { name: /^What the .+ does$/ }).count(), 0, "The detailed guide should replace repeated introductory sections.");
-  assert.ok(await page.locator("details").count(), "Keep the existing FAQs available.");
+  assert.equal(await page.getByRole("heading", { name: /FAQs$/ }).count(), 1, "Keep the existing FAQs available.");
   if (name.endsWith("mobile")) {
     const table = page.locator("article table");
     const accessible = await table.evaluate((element) => {
@@ -139,6 +140,72 @@ async function tip(page, size) {
   assert.equal(await page.getByRole("region", { name: "Total cost breakdown" }).count(), 0);
 }
 
+async function salaryToHourly(page, size) {
+  await page.goto(`${origin}/calculators/salary-to-hourly-calculator`, { waitUntil: "networkidle" });
+  await page.locator("#salary-to-hourly-calculator-annualSalary").fill("52000");
+  await page.locator("#salary-to-hourly-calculator-hoursPerWeek").fill("40");
+  await page.locator("#salary-to-hourly-calculator-weeksPerYear").fill("52");
+  await calculate(page);
+  await checkResult(page, "£25.00");
+  const chart = page.getByRole("region", { name: "Pay schedule comparison" });
+  assert.match(await chart.textContent(), /£26,000\.00/);
+  await checkLayoutAndCapture(page, `salary-to-hourly-${size}`);
+  await page.locator("#salary-to-hourly-calculator-hoursPerWeek").fill("20");
+  await calculate(page);
+  await checkResult(page, "£50.00");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await chart.count(), 0);
+}
+
+async function hourlyToSalary(page, size) {
+  await page.goto(`${origin}/calculators/hourly-to-salary-calculator`, { waitUntil: "networkidle" });
+  await page.locator("#hourly-to-salary-calculator-hourlyRate").fill("20");
+  await page.locator("#hourly-to-salary-calculator-hoursPerWeek").fill("35");
+  await page.locator("#hourly-to-salary-calculator-weeksPerYear").fill("50");
+  await calculate(page);
+  await checkResult(page, "£700.00");
+  await checkResult(page, "£2,916.67");
+  await checkResult(page, "£35,000.00");
+  await checkLayoutAndCapture(page, `hourly-to-salary-${size}`);
+  await page.locator("#hourly-to-salary-calculator-hourlyRate").fill("12.50");
+  await page.locator("#hourly-to-salary-calculator-hoursPerWeek").fill("20");
+  await page.locator("#hourly-to-salary-calculator-weeksPerYear").fill("52");
+  await calculate(page);
+  await checkResult(page, "£13,000.00");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await page.getByRole("region", { name: "Pay schedule comparison" }).count(), 0);
+}
+
+async function savings(page, size) {
+  await page.goto(`${origin}/calculators/savings-calculator`, { waitUntil: "networkidle" });
+  await page.locator("#savings-calculator-startingSavings").fill("1000");
+  await page.locator("#savings-calculator-monthlyDeposit").fill("100");
+  await page.locator("#savings-calculator-annualInterestRate").fill("3");
+  await page.locator("#savings-calculator-years").fill("5");
+  await calculate(page);
+  await checkResult(page, "£7,626.29");
+  await checkResult(page, "£7,000.00");
+  await page.getByText("Annual savings breakdown", { exact: true }).click();
+  const chart = page.getByRole("region", { name: "Savings projection" });
+  assert.equal(await chart.locator("tbody tr").count(), 6);
+  await checkLayoutAndCapture(page, `savings-${size}`);
+  await page.locator("#savings-calculator-monthlyDeposit").fill("0");
+  await page.locator("#savings-calculator-annualInterestRate").fill("5");
+  await page.locator("#savings-calculator-years").fill("1");
+  await page.locator("#savings-calculator-rateType").selectOption("aer");
+  await calculate(page);
+  await checkResult(page, "£1,050.00");
+  await page.locator("#savings-calculator-annualInterestRate").fill("0");
+  await calculate(page);
+  await checkResult(page, "£0.00");
+  await page.locator("#savings-calculator-years").fill("1.5");
+  await calculate(page);
+  assert.equal(await page.locator("#savings-calculator-years").evaluate((input) => input.validity.stepMismatch), true);
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await chart.count(), 0);
+  assert.equal(await page.locator("#savings-calculator-rateType").inputValue(), "nominal");
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const serverLog = fs.createWriteStream(path.join(output, "server.log"));
@@ -153,7 +220,7 @@ async function main() {
     await waitForServer(server);
     browser = await playwright.chromium.launch();
     for (const viewport of [{ name: "desktop", width: 1440, height: 1000 }, { name: "mobile", width: 390, height: 844 }]) {
-      for (const [name, check] of Object.entries({ percentage, vat, tip })) {
+      for (const [name, check] of Object.entries({ percentage, vat, tip, salaryToHourly, hourlyToSalary, savings })) {
         const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, locale: "en-GB", reducedMotion: "reduce" });
         // Keep preview traffic local so automated checks do not send analytics events.
         await context.route("**/*", (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 204, body: "" }));

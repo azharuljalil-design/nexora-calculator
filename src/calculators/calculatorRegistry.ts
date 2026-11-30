@@ -1,3 +1,4 @@
+import { calculateGrossPay, calculatePayFromAnnual, projectSavings } from "@/lib/payAndSavings";
 import { calculateIncomeTax, TAX_YEAR, REGIONS, type TaxRegion, type IncomePeriod } from "@/lib/incomeTax";
 import { calculateInvestment } from "@/lib/investment";
 import { calculateLoanAmortization } from "@/lib/loanAmortization";
@@ -1210,11 +1211,11 @@ export const calculatorRegistry: CalculatorConfig[] = [
     relatedSlugs: ["vat-calculator", "percentage-calculator"]
   },
   {
-    name: "Savings Calculator",
+    name: "UK Savings Calculator",
     slug: "savings-calculator",
     category: "Financial Calculators",
     description:
-      "Estimate savings growth based on your starting amount, monthly deposits, interest-rate assumption, and time period.",
+      "Project savings from a starting balance and monthly deposits using AER or a nominal annual rate. Explore a growth chart and annual breakdown.",
     inputs: [
       {
         name: "currency",
@@ -1228,10 +1229,11 @@ export const calculatorRegistry: CalculatorConfig[] = [
           { value: "USD", label: "USD ($)" }
         ]
       },
-      { name: "startingSavings", label: "Starting savings", type: "number", required: true, min: 0, helperText: "Current balance to include in this projection before any future deposits." },
-      { name: "monthlyDeposit", label: "Monthly deposit", type: "number", required: true, min: 0, helperText: "Amount assumed to be added after interest each month; withdrawals are not modeled." },
+      { name: "startingSavings", label: "Starting savings", type: "number", required: true, min: 0, max: 1e12, step: 0.01, inputMode: "decimal", helperText: "Current balance to include in this projection before any future deposits." },
+      { name: "monthlyDeposit", label: "Monthly deposit", type: "number", required: true, min: 0, max: 1e12, step: 0.01, inputMode: "decimal", helperText: "Amount assumed to be added after interest each month; withdrawals are not modeled." },
+      { name: "rateType", label: "Annual rate type", type: "select", required: true, defaultValue: "nominal", options: [{ value: "nominal", label: "Nominal annual rate" }, { value: "aer", label: "AER (includes annual compounding)" }], helperText: "Choose AER when entering an advertised AER; the two rate conventions use different monthly rates." },
       { name: "annualInterestRate", label: "Annual interest rate (%)", type: "number", required: true, min: 0, max: 50, step: 0.01, helperText: "User-entered rate assumption; banks can change rates and provider terms may differ." },
-      { name: "years", label: "Time period (years)", type: "number", required: true, min: 1, max: 60, helperText: "Length of the savings projection in whole years." }
+      { name: "years", label: "Time period (years)", type: "number", required: true, min: 1, max: 60, step: 1, validate: (value) => Number.isInteger(Number(value)) ? undefined : "Enter a whole number of years.", helperText: "Length of the savings projection in whole years." }
     ],
     calculate: (values) => {
       const currency = (values.currency as CurrencyCode) || "GBP";
@@ -1240,19 +1242,10 @@ export const calculatorRegistry: CalculatorConfig[] = [
       const annualRate = Number(values.annualInterestRate) || 0;
       const years = Number(values.years) || 0;
 
-      const months = years * 12;
-      const r = annualRate / 100 / 12;
-      let balance = start;
-
-      for (let i = 0; i < months; i++) {
-        balance = balance * (1 + r) + monthly;
-      }
-
-      const totalDeposits = start + monthly * months;
-      const totalInterest = balance - totalDeposits;
+      const { finalBalance, totalDeposits, totalInterest } = projectSavings(start, monthly, annualRate, years, values.rateType === "aer" ? "aer" : "nominal");
 
       return {
-        finalBalance: formatCurrency(balance, currency),
+        finalBalance: formatCurrency(finalBalance, currency),
         totalDeposits: formatCurrency(totalDeposits, currency),
         totalInterest: formatCurrency(totalInterest, currency)
       };
@@ -2107,13 +2100,13 @@ export const calculatorRegistry: CalculatorConfig[] = [
     relatedSlugs: ["salary-calculator", "salary-to-hourly-calculator"]
   },
   {
-    name: "Salary to Hourly Calculator",
+    name: "UK Salary to Hourly Calculator",
     slug: "salary-to-hourly-calculator",
     category: "Financial Calculators",
     description:
-      "Convert annual salary to an hourly rate using hours per week and weeks per year.",
+      "Convert gross annual salary in pounds to an hourly equivalent using weekly hours and paid weeks. Compare alternative work schedules.",
     inputs: [
-      { name: "annualSalary", label: "Annual salary", type: "number", required: true, min: 0, helperText: "Enter gross annual salary before tax, deductions, bonuses, or commissions unless you intend otherwise." },
+      { name: "annualSalary", label: "Annual salary (£)", type: "number", required: true, min: 0, max: 1e12, step: 0.01, inputMode: "decimal", helperText: "Enter gross annual salary before tax, deductions, bonuses, or commissions unless you intend otherwise." },
       { name: "hoursPerWeek", label: "Hours per week", type: "number", required: true, min: 1, max: 168, step: 0.1, defaultValue: "40", helperText: "Use paid or worked hours consistently; overtime and unpaid breaks are not modelled separately." },
       { name: "weeksPerYear", label: "Weeks per year", type: "number", required: true, min: 1, max: 52, step: 0.1, defaultValue: "52", helperText: "Use 52 for full-year paid work or fewer weeks for unpaid gaps." }
     ],
@@ -2121,22 +2114,22 @@ export const calculatorRegistry: CalculatorConfig[] = [
       const annual = Number(values.annualSalary) || 0;
       const h = Number(values.hoursPerWeek) || 0;
       const w = Number(values.weeksPerYear) || 0;
-      const hourly = h > 0 && w > 0 ? annual / (h * w) : NaN;
+      const pay = calculatePayFromAnnual(annual, h, w);
       return {
-        hourlyRate: Number.isFinite(hourly) ? Number(formatNumber(hourly, 2)) : "—"
+        hourlyRate: formatCurrency(pay.hourlyRate, "GBP")
       };
     },
-    resultLabels: { hourlyRate: "Hourly rate" },
-    relatedSlugs: ["hourly-to-salary-calculator", "salary-calculator"]
+    resultLabels: { hourlyRate: "Gross hourly equivalent" },
+    relatedSlugs: ["hourly-to-salary-calculator", "income-tax-calculator"]
   },
   {
-    name: "Hourly to Salary Calculator",
+    name: "UK Hourly to Salary Calculator",
     slug: "hourly-to-salary-calculator",
     category: "Financial Calculators",
     description:
-      "Convert hourly rate to weekly, monthly, and annual salary estimates.",
+      "Convert an hourly rate in pounds to weekly, average monthly and annual gross pay. Compare part-time and full-time hours before deductions.",
     inputs: [
-      { name: "hourlyRate", label: "Hourly rate", type: "number", required: true, min: 0, helperText: "Enter gross hourly pay before tax, deductions, premiums, tips, bonuses, or commissions." },
+      { name: "hourlyRate", label: "Hourly rate (£)", type: "number", required: true, min: 0, max: 1e12, step: 0.01, inputMode: "decimal", helperText: "Enter gross hourly pay before tax, deductions, premiums, tips, bonuses, or commissions." },
       { name: "hoursPerWeek", label: "Hours per week", type: "number", required: true, min: 1, max: 168, step: 0.1, defaultValue: "40", helperText: "Use the regular hours assumption you want converted; overtime is not separately modelled." },
       { name: "weeksPerYear", label: "Weeks per year", type: "number", required: true, min: 1, max: 52, step: 0.1, defaultValue: "52", helperText: "Use paid or worked weeks consistently; holiday and sick pay rules are not modelled." }
     ],
@@ -2144,21 +2137,20 @@ export const calculatorRegistry: CalculatorConfig[] = [
       const rate = Number(values.hourlyRate) || 0;
       const h = Number(values.hoursPerWeek) || 0;
       const w = Number(values.weeksPerYear) || 0;
-      const weekly = rate * h;
-      const annual = weekly * w;
-      const monthly = annual / 12;
+      const pay = calculateGrossPay(rate, h, w);
+
       return {
-        weeklySalary: Number(formatNumber(weekly, 2)),
-        monthlySalary: Number(formatNumber(monthly, 2)),
-        annualSalary: Number(formatNumber(annual, 2))
+        weeklySalary: formatCurrency(pay.weeklySalary, "GBP"),
+        monthlySalary: formatCurrency(pay.monthlySalary, "GBP"),
+        annualSalary: formatCurrency(pay.annualSalary, "GBP")
       };
     },
     resultLabels: {
-      weeklySalary: "Weekly salary",
-      monthlySalary: "Monthly salary",
-      annualSalary: "Annual salary"
+      weeklySalary: "Gross pay per paid week",
+      monthlySalary: "Average monthly gross pay",
+      annualSalary: "Annual gross pay"
     },
-    relatedSlugs: ["salary-to-hourly-calculator", "salary-calculator"]
+    relatedSlugs: ["salary-to-hourly-calculator", "income-tax-calculator"]
   },
   {
     name: "Pounds and Kilograms Converter",

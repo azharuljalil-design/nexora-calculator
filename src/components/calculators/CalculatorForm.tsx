@@ -9,6 +9,7 @@ import { useCalculatorEngine } from "./useCalculatorEngine";
 import { CalculatorResult } from "./CalculatorResult";
 import { PercentageBreakdown } from "./PercentageBreakdown";
 import { MoneyBreakdown } from "./MoneyBreakdown";
+import { PayAndSavingsCharts } from "./PayAndSavingsCharts";
 import { renderInputControl } from "@/components/calculators/CalculatorInputControl";
 import {
   isInputRequired,
@@ -121,6 +122,7 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
       {(config.slug === "vat-calculator" || config.slug === "tip-calculator") && result && lastCalculatedValues ? (
         <MoneyBreakdown slug={config.slug} values={lastCalculatedValues} />
       ) : null}
+      {result && lastCalculatedValues ? <PayAndSavingsCharts slug={config.slug} values={lastCalculatedValues} /> : null}
       </div>
     </div>
   );
