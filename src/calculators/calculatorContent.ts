@@ -23,7 +23,7 @@ export type CalculatorContent = {
 export const calculatorContentBySlug: Record<string, CalculatorContent> = {
   "percentage-calculator": {
     slug: "percentage-calculator",
-    metaTitle: "Percentage Calculator | Discounts, Rates, Marks & Maths",
+    metaTitle: "Percentage Calculator UK | Discounts & Worked Examples",
     metaDescription:
       "Calculate percentage-based values from your inputs for discounts, increases, comparisons, marks, rates, and everyday maths estimates.",
     whatItDoes: [
@@ -42,13 +42,13 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
       "The displayed result is rounded to 2 decimal places for readability."
     ],
     example: {
-      scenario: "A $240 service invoice includes an estimated 18% fee.",
+      scenario: "A £240 service invoice includes an illustrative 18% surcharge.",
       steps: [
         "Number = 240",
         "Percentage = 18",
         "Percentage value = 240 × (18 ÷ 100) = 240 × 0.18 = 43.2"
       ],
-      result: "The estimated percentage value is $43.20. If the fee is added to the invoice, the estimated total would be $283.20."
+      result: "The percentage value is £43.20. If the surcharge is added to the invoice, the total is £283.20."
     },
     faqs: [
       {

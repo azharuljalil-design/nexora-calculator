@@ -11,6 +11,7 @@ import { CalculatorPageSections } from "@/components/calculators/CalculatorPageS
 import { MortgageArticle } from "@/components/calculators/MortgageArticle";
 import { LoanArticle } from "@/components/calculators/LoanArticle";
 import { RetirementArticle } from "@/components/calculators/RetirementArticle";
+import { PercentageGuide } from "@/components/calculators/PercentageGuide";
 
 type CalculatorPageProps = {
   params: {
@@ -53,6 +54,7 @@ export default function CalculatorEnginePage({
   return (
     <div className="space-y-10">
       <CalculatorClient slug={params.slug} />
+      {params.slug === "percentage-calculator" ? <PercentageGuide /> : null}
       {params.slug === "investment-calculator" ? <InvestmentArticle /> : null}
       {params.slug === "amortization-calculator" ? <AmortizationArticle /> : null}
       {params.slug === "compound-interest-calculator" ? <CompoundInterestArticle /> : params.slug === "income-tax-calculator" ? <IncomeTaxArticle /> : params.slug === "mortgage-calculator" ? <MortgageArticle /> : params.slug === "loan-calculator" ? <LoanArticle /> : params.slug === "retirement-calculator" ? <RetirementArticle /> : <CalculatorPageSections slug={params.slug} />}

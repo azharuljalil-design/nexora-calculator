@@ -7,6 +7,7 @@ import type {
 } from "@/types/calculatorTypes";
 import { useCalculatorEngine } from "./useCalculatorEngine";
 import { CalculatorResult } from "./CalculatorResult";
+import { PercentageBreakdown } from "./PercentageBreakdown";
 import { renderInputControl } from "@/components/calculators/CalculatorInputControl";
 import {
   isInputRequired,
@@ -26,7 +27,8 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
     hasSubmitted,
     handleChange,
     handleSubmit,
-    handleReset
+    handleReset,
+    lastCalculatedValues
   } = useCalculatorEngine(config);
 
   return (
@@ -106,11 +108,16 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
         </form>
       </div>
 
+      <div className="space-y-4">
       <CalculatorResult
         config={config}
         result={result}
         hasSubmitted={hasSubmitted}
       />
+      {config.slug === "percentage-calculator" && result && lastCalculatedValues ? (
+        <PercentageBreakdown number={Number(lastCalculatedValues.number)} percentage={Number(lastCalculatedValues.percentage)} />
+      ) : null}
+      </div>
     </div>
   );
 }
