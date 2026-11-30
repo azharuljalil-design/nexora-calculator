@@ -355,9 +355,9 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
   },
   "vat-calculator": {
     slug: "vat-calculator",
-    metaTitle: "VAT Calculator Estimate to Add or Remove VAT",
+    metaTitle: "UK VAT Calculator | Add & Remove VAT at 20%, 5% or 0%",
     metaDescription:
-      "Estimate adding or removing VAT using the rate you select or enter; VAT rates vary by country and product.",
+      "Add or remove UK VAT using 20%, 5%, 0% or a custom rate. See net price, VAT and gross total with a chart, formulas and pound examples.",
     whatItDoes: [
       "Estimates the VAT amount, net price, and gross price for the VAT rate you choose or enter.",
       "Supports both adding VAT to a pre-tax amount and extracting VAT from a VAT-inclusive amount.",
@@ -738,7 +738,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
 
   "tip-calculator": {
     slug: "tip-calculator",
-    metaTitle: "Tip Calculator (Split Bill)",
+    metaTitle: "UK Tip Calculator & Bill Splitter | Tips and Equal Shares",
     metaDescription:
       "Calculate tip amount, total bill, and per-person cost in GBP, EUR, or USD.",
     whatItDoes: [

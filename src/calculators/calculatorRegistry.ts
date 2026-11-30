@@ -1,6 +1,7 @@
 import { calculateIncomeTax, TAX_YEAR, REGIONS, type TaxRegion, type IncomePeriod } from "@/lib/incomeTax";
 import { calculateInvestment } from "@/lib/investment";
 import { calculateLoanAmortization } from "@/lib/loanAmortization";
+import { calculateVatSummary, calculateTipSummary, MAX_EVERYDAY_AMOUNT } from "@/lib/everydayMoney";
 import type { CalculatorConfig, CalculatorResultShape } from "@/types/calculatorTypes";
 import { formatCurrency, formatInteger, formatNumber } from "@/lib/format";
 import { convertCurrency, convertUnit, unitOptions, type CurrencyCode, type UnitCategory } from "@/lib/conversions";
@@ -650,10 +651,10 @@ export const calculatorRegistry: CalculatorConfig[] = [
     relatedSlugs: ["loan-calculator", "mortgage-calculator"]
   },
   {
-    name: "VAT Calculator",
+    name: "UK VAT Calculator",
     slug: "vat-calculator",
     category: "Financial Calculators",
-    description: "Estimate VAT by adding or removing the user-entered VAT rate.",
+    description: "Add or remove VAT using UK 20%, 5% and 0% presets or a custom rate. See net, VAT and gross amounts with a visual breakdown.",
     inputs: [
       {
         name: "currency",
@@ -670,20 +671,24 @@ export const calculatorRegistry: CalculatorConfig[] = [
       {
         name: "amount",
         label: "Amount",
+        helperText: "Enter a net price to add VAT, or a VAT-inclusive gross price to remove VAT.",
         type: "number",
         required: true,
-        min: 0
+        min: 0,
+        max: MAX_EVERYDAY_AMOUNT,
+        step: 0.01,
+        inputMode: "decimal"
       },
       {
         name: "vatRate",
-        label: "VAT rate (user selected)",
+        label: "VAT rate",
         type: "select",
         required: true,
         defaultValue: "20",
         options: [
-          { value: "5", label: "5%" },
-          { value: "10", label: "10%" },
-          { value: "20", label: "20% (default)" },
+          { value: "5", label: "5% (reduced rate)" },
+          { value: "0", label: "0% (zero rate)" },
+          { value: "20", label: "20% (standard rate)" },
           { value: "custom", label: "Custom" }
         ]
       },
@@ -700,9 +705,9 @@ export const calculatorRegistry: CalculatorConfig[] = [
       },
       {
         name: "mode",
-        label: "Standard deviation mode",
+        label: "VAT operation",
         type: "select",
-        helperText: "Sample divides by n−1; Population divides by n. Default is Sample.",
+        helperText: "Add VAT to a net price or extract VAT from an inclusive gross price.",
         required: true,
         defaultValue: "add",
         options: [
@@ -714,29 +719,14 @@ export const calculatorRegistry: CalculatorConfig[] = [
     calculate: (values) => {
       const currency = (values.currency as CurrencyCode) || "GBP";
       const amount = Number(values.amount) || 0;
-      const mode = (values.mode as string) || "add";
+      const mode = values.mode === "remove" ? "remove" : "add";
 
       const vatRateSelection = (values.vatRate as string) || "20";
       const ratePercent =
         vatRateSelection === "custom"
           ? Number(values.customVatRate) || 0
           : Number(vatRateSelection) || 0;
-      const rate = ratePercent / 100;
-
-      let netAmount = 0;
-      let grossAmount = 0;
-
-      if (mode === "remove") {
-        // amount is gross
-        grossAmount = amount;
-        netAmount = rate === 0 ? amount : amount / (1 + rate);
-      } else {
-        // amount is net
-        netAmount = amount;
-        grossAmount = amount + amount * rate;
-      }
-
-      const vatAmount = grossAmount - netAmount;
+      const { netAmount, vatAmount, grossAmount } = calculateVatSummary(amount, ratePercent, mode);
 
       return {
         netAmount: formatCurrency(netAmount, currency),
@@ -749,7 +739,7 @@ export const calculatorRegistry: CalculatorConfig[] = [
       vatAmount: "VAT amount",
       grossAmount: "Gross amount"
     },
-    relatedSlugs: ["sales-tax-calculator", "salary-calculator"]
+    relatedSlugs: ["percentage-calculator", "tip-calculator"]
   },
   {
     name: "Sales Tax Calculator",
@@ -1195,19 +1185,16 @@ export const calculatorRegistry: CalculatorConfig[] = [
           { value: "USD", label: "USD ($)" }
         ]
       },
-      { name: "billAmount", label: "Bill amount", type: "number", required: true, min: 0, helperText: "Enter the pre-tip bill amount. Include service charges only if you want to tip on them." },
-      { name: "tipPercentage", label: "Tip percentage (%)", type: "number", required: true, min: 0, max: 100, defaultValue: "15", helperText: "Use any percentage that fits local custom, service type, and personal choice." },
-      { name: "numberOfPeople", label: "Number of people", type: "number", required: true, min: 1, defaultValue: "1", helperText: "Must be at least 1 to avoid dividing by zero." }
+      { name: "billAmount", label: "Bill amount", type: "number", required: true, min: 0, max: MAX_EVERYDAY_AMOUNT, step: 0.01, inputMode: "decimal", helperText: "Enter the pre-tip bill amount. Include service charges only if you want to tip on them." },
+        { name: "tipPercentage", label: "Tip percentage (%)", type: "number", required: true, min: 0, max: 100, defaultValue: "15", step: 0.01, helperText: "Choose any rate, including 0%. Check the bill for an existing service charge first." },
+      { name: "numberOfPeople", label: "Number of people", type: "number", required: true, min: 1, max: 10000, step: 1, defaultValue: "1", validate: (value) => Number.isInteger(Number(value)) ? undefined : "Enter a whole number of people.", helperText: "Enter a whole number of people, at least 1. Shares are rounded to the nearest penny." }
     ],
     calculate: (values) => {
       const currency = (values.currency as CurrencyCode) || "GBP";
       const bill = Number(values.billAmount) || 0;
       const tipPct = Number(values.tipPercentage) || 0;
-      const people = Math.max(Number(values.numberOfPeople) || 1, 1);
-
-      const tipAmount = bill * (tipPct / 100);
-      const totalBill = bill + tipAmount;
-      const amountPerPerson = totalBill / people;
+      const people = Number(values.numberOfPeople);
+      const { tipAmount, totalBill, amountPerPerson } = calculateTipSummary(bill, tipPct, people);
 
       return {
         tipAmount: formatCurrency(tipAmount, currency),
@@ -1218,9 +1205,9 @@ export const calculatorRegistry: CalculatorConfig[] = [
     resultLabels: {
       tipAmount: "Tip amount",
       totalBill: "Total bill",
-      amountPerPerson: "Amount per person"
+      amountPerPerson: "Approximate amount per person"
     },
-    relatedSlugs: ["vat-calculator", "sales-tax-calculator"]
+    relatedSlugs: ["vat-calculator", "percentage-calculator"]
   },
   {
     name: "Savings Calculator",
