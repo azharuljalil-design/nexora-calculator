@@ -14,8 +14,11 @@ export function PhaseOneCharts({ slug, values: v, result }: { slug: string; valu
     const nums = numericDataset(String(v.listOfNumbers)), low = Math.min(...nums), high = Math.max(...nums);
     heading = "Observation frequency"; description = "Counts in ten equal-width bins, or one bin when all observations are equal. Every entered observation is counted exactly once.";
     const bins = Array(high === low ? 1 : 10).fill(0), width = (high - low) / bins.length;
+    if (high !== low && width === 0) return <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm">The numeric range is too small for a reliable frequency chart at browser precision. Use the numerical statistics result instead.</p>;
     nums.forEach(n => bins[high === low ? 0 : Math.min(9, Math.floor((n-low)/width))]++);
-    rows = bins.map((count,i) => ({ label: high === low ? String(low) : `${(low+i*width).toPrecision(4)} to ${(low+(i+1)*width).toPrecision(4)}${i === 9 ? " (inclusive)" : " (upper excluded)"}`, value: count, display: `${count} observations` }));
+    const digits = high === low ? 4 : Math.min(17, Math.max(4, Math.ceil(Math.log10(Math.max(Math.abs(low),Math.abs(high))/width)) + 2));
+    const edge = (n: number) => String(Number(n.toPrecision(digits)));
+    rows = bins.map((count,i) => ({ label: high === low ? String(low) : `${edge(low+i*width)} to ${edge(low+(i+1)*width)}${i === 9 ? " (inclusive)" : " (upper excluded)"}`, value: count, display: `${count} observation${count === 1 ? "" : "s"}` }));
   } else if (slug === "gpa-calculator") {
     heading = "GPA on the selected four-point scale"; description = "A 0–4 grade-point scale, not a percentage mark or UK degree classification."; maximum = 4;
     const value = Number(result.gpa); rows = [{ label: "Credit-weighted GPA", value, display: `${value} / 4` }];
