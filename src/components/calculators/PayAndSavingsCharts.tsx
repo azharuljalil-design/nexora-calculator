@@ -18,9 +18,9 @@ export function PayAndSavingsCharts({ slug, values }: Props) {
           <desc id="savings-plot-desc">After {String(values.years)} years, the projected balance is {money(projection.finalBalance)}, including {money(projection.totalDeposits)} deposited and {money(projection.totalInterest)} interest. The solid indigo line shows the balance; the dashed grey line shows deposits. Exact annual values are in the table below.</desc>
           <line x1="70" y1="30" x2="70" y2="190" stroke="#94a3b8" />
           <line x1="70" y1="190" x2="570" y2="190" stroke="#94a3b8" />
-          <text x="70" y="20" fill="#475569" fontSize="16">{new Intl.NumberFormat("en-GB", { style: "currency", currency, notation: "compact", maximumFractionDigits: 1 }).format(max)}</text>
-          <text x="70" y="215" fill="#475569" fontSize="16">Year 0</text>
-          <text x="570" y="215" textAnchor="end" fill="#475569" fontSize="16">Year {String(values.years)}</text>
+          <text x="70" y="20" fill="#475569" fontSize="26">{new Intl.NumberFormat("en-GB", { style: "currency", currency, notation: "compact", maximumFractionDigits: 1 }).format(max)}</text>
+          <text x="70" y="215" fill="#475569" fontSize="26">Year 0</text>
+          <text x="570" y="215" textAnchor="end" fill="#475569" fontSize="26">Year {String(values.years)}</text>
           <polyline points={points("balance")} fill="none" stroke="#4f46e5" strokeWidth="3" />
           <polyline points={points("deposits")} fill="none" stroke="#64748b" strokeWidth="3" strokeDasharray="8 5" />
         </svg>

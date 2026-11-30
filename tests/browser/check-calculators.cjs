@@ -188,6 +188,11 @@ async function savings(page, size) {
   await page.getByText("Annual savings breakdown", { exact: true }).click();
   const chart = page.getByRole("region", { name: "Savings projection" });
   assert.equal(await chart.locator("tbody tr").count(), 6);
+  const labelSize = await chart.locator("svg").evaluate((svg) => {
+    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+    return Math.min(...Array.from(svg.querySelectorAll("text"), (label) => parseFloat(getComputedStyle(label).fontSize) * scale));
+  });
+  assert.ok(labelSize >= 12, `Savings axis labels must remain readable; rendered size was ${labelSize}px.`);
   await checkLayoutAndCapture(page, `savings-${size}`);
   await page.locator("#savings-calculator-monthlyDeposit").fill("0");
   await page.locator("#savings-calculator-annualInterestRate").fill("5");
