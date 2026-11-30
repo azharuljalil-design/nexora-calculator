@@ -45,3 +45,23 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: Install browser testing tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/nexora-browser"
+          npm install --prefix "$RUNNER_TEMP/nexora-browser" --no-save --no-package-lock playwright@1.65.1
+          node "$RUNNER_TEMP/nexora-browser/node_modules/playwright/cli.js" install --with-deps chromium
+
+      - name: Check calculators in desktop and mobile browsers
+        env:
+          PLAYWRIGHT_PACKAGE_ROOT: ${{ runner.temp }}/nexora-browser
+        run: node tests/browser/check-calculators.cjs
+
+      - name: Save calculator screenshots and browser results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: calculator-browser-results
+          path: browser-results/
+          retention-days: 7
+          if-no-files-found: warn
