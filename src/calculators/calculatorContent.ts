@@ -1,3 +1,5 @@
+import { phaseOneGuides } from "./phaseOneGuides";
+import { findCalculatorBySlug } from "./calculatorRegistry";
 import { compoundInterestFaqs } from "./compoundInterestArticleContent";
 import { incomeTaxFaqs } from "./incomeTaxArticleContent";
 
@@ -1930,3 +1932,18 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
       "This miles and kilometers converter provides general distance conversions based on your inputs. It is not official navigation, transport, legal, aviation, surveying, or engineering advice."
   }
 };
+
+// Keep metadata, visible FAQs and FAQ structured data aligned with the audited behaviour.
+for (const [slug, guide] of Object.entries(phaseOneGuides)) {
+ const content = calculatorContentBySlug[slug];
+ const calculator = findCalculatorBySlug(slug);
+ if (!content || !calculator) continue;
+ content.metaTitle = `${calculator.name} | Formula & Worked Example`;
+ content.metaDescription = calculator.description.slice(0,160);
+ content.whatItDoes = [calculator.description];
+ content.methodology = [guide.method];
+ content.example = {scenario: guide.example, steps: [], result: guide.example};
+ content.mistakesOrLimitations = [guide.limits];
+ content.disclaimer = guide.limits;
+ content.faqs = [{question:`How does the ${calculator.name} work?`, answer:guide.method}, {question:"What assumptions should I check?", answer:guide.limits}, {question:"How should I interpret the example?",answer:guide.example}];
+}

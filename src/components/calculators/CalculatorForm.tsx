@@ -1,4 +1,5 @@
 "use client";
+import { PhaseOneCharts } from "./PhaseOneCharts";
 
 import type {
   CalculatorConfig,
@@ -46,6 +47,7 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
             handleSubmit();
           }}
         >
+          {errors._form ? <p role="alert" className="text-sm font-medium text-red-700">{errors._form}</p> : null}
           {config.inputs.filter((input) => isInputShown(input, values)).map((input) => {
             const value = values[input.name] ?? "";
             const error = errors[input.name];
@@ -122,6 +124,7 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
       {(config.slug === "vat-calculator" || config.slug === "tip-calculator") && result && lastCalculatedValues ? (
         <MoneyBreakdown slug={config.slug} values={lastCalculatedValues} />
       ) : null}
+      {result && lastCalculatedValues ? <PhaseOneCharts slug={config.slug} values={lastCalculatedValues} result={result} /> : null}
       {result && lastCalculatedValues ? <PayAndSavingsCharts slug={config.slug} values={lastCalculatedValues} /> : null}
       </div>
     </div>

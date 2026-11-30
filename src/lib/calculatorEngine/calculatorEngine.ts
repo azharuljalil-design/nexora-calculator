@@ -46,6 +46,15 @@ export function validateInput(
     }
   }
 
+  if (input.type === "select" && rawValue !== "") {
+    const options = typeof input.options === "function" ? input.options(values) : input.options;
+    if (!options.some((option) => option.value === rawValue)) return "Choose a supported option.";
+  }
+  if (input.type === "date" && rawValue !== "") {
+    const date = new Date(`${rawValue}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawValue) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== rawValue) return "Enter a valid calendar date.";
+  }
+
   return input.validate?.(rawValue, values);
 }
 

@@ -211,6 +211,8 @@ async function savings(page, size) {
   assert.equal(await page.locator("#savings-calculator-rateType").inputValue(), "nominal");
 }
 
+const phaseOne = require("./check-phase-one.cjs")({ origin, output });
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const serverLog = fs.createWriteStream(path.join(output, "server.log"));
@@ -225,8 +227,8 @@ async function main() {
     await waitForServer(server);
     browser = await playwright.chromium.launch();
     for (const viewport of [{ name: "desktop", width: 1440, height: 1000 }, { name: "mobile", width: 390, height: 844 }]) {
-      for (const [name, check] of Object.entries({ percentage, vat, tip, salaryToHourly, hourlyToSalary, savings })) {
-        const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, locale: "en-GB", reducedMotion: "reduce" });
+      for (const [name, check] of Object.entries({ percentage, vat, tip, salaryToHourly, hourlyToSalary, savings, ...phaseOne })) {
+        const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, locale: "en-GB", timezoneId: "Europe/London", reducedMotion: "reduce" });
         // Keep preview traffic local so automated checks do not send analytics events.
         await context.route("**/*", (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 204, body: "" }));
         const page = await context.newPage();

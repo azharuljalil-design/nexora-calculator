@@ -108,6 +108,8 @@ export function renderInputControl({
         id={input.name}
         aria-invalid={hasError || undefined}
         aria-describedby={ariaDescribedBy}
+        required={input.required}
+        aria-required={input.required || undefined}
         type="datetime-local"
         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary/10 focus:border-primary/60 focus:ring-2"
         value={value}
@@ -122,6 +124,8 @@ export function renderInputControl({
         id={input.name}
         aria-invalid={hasError || undefined}
         aria-describedby={ariaDescribedBy}
+        required={input.required}
+        aria-required={input.required || undefined}
         type="text"
         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary/10 focus:border-primary/60 focus:ring-2"
         value={value}
@@ -136,6 +140,8 @@ export function renderInputControl({
         id={input.name}
         aria-invalid={hasError || undefined}
         aria-describedby={ariaDescribedBy}
+        required={input.required}
+        aria-required={input.required || undefined}
         className="min-h-[96px] w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-primary/10 focus:border-primary/60 focus:ring-2"
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -156,7 +162,7 @@ export function renderInputControl({
       value={value}
       min={input.min}
       max={input.max}
-      step={input.step}
+      step={input.step ?? "any"}
       onChange={(event) => onChange(event.target.value)}
     />
   );

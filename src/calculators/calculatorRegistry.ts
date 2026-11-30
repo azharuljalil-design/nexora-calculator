@@ -1,4 +1,5 @@
 import { calculateGrossPay, calculatePayFromAnnual, projectSavings } from "@/lib/payAndSavings";
+import { applyPhaseOneAudit } from "./phaseOneAudit";
 import { calculateIncomeTax, TAX_YEAR, REGIONS, type TaxRegion, type IncomePeriod } from "@/lib/incomeTax";
 import { calculateInvestment } from "@/lib/investment";
 import { calculateLoanAmortization } from "@/lib/loanAmortization";
@@ -2217,6 +2218,8 @@ export const calculatorRegistry: CalculatorConfig[] = [
     relatedSlugs: ["unit-converter", "pounds-kilograms-converter"]
   }
 ];
+
+applyPhaseOneAudit(calculatorRegistry);
 
 // Ensure every calculator page has 4-6 safe, closely related internal links.
 // We do this centrally so we don't have to manually tune `relatedSlugs` for every entry.

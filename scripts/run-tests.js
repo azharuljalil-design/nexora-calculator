@@ -24,6 +24,7 @@ fs.writeFileSync(
       },
       files: [
         path.join(root, "tests/financialMath.test.ts"),
+        path.join(root, "tests/phaseOne.test.ts"),
         path.join(root, "tests/retirement.test.ts"),
         path.join(root, "tests/loanAmortization.test.ts"),
         path.join(root, "tests/investment.test.ts"),
@@ -48,6 +49,6 @@ execFileSync(process.execPath, [tscScript, "-p", tsconfigPath], { cwd: root, std
 
 execFileSync(
   process.execPath,
-  ["--test", path.join(outDir, "tests", "financialMath.test.js"), path.join(outDir, "tests", "retirement.test.js"), path.join(outDir, "tests", "loanAmortization.test.js"), path.join(outDir, "tests", "investment.test.js"), path.join(outDir, "tests", "incomeTax.test.js"), path.join(outDir, "tests", "everydayMoney.test.js"), path.join(outDir, "tests", "payAndSavings.test.js")],
+  ["--test", path.join(outDir, "tests", "phaseOne.test.js"), path.join(outDir, "tests", "financialMath.test.js"), path.join(outDir, "tests", "retirement.test.js"), path.join(outDir, "tests", "loanAmortization.test.js"), path.join(outDir, "tests", "investment.test.js"), path.join(outDir, "tests", "incomeTax.test.js"), path.join(outDir, "tests", "everydayMoney.test.js"), path.join(outDir, "tests", "payAndSavings.test.js")],
   { cwd: root, stdio: "inherit" }
 );

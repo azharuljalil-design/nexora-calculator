@@ -1,3 +1,4 @@
+import { PhaseOneGuide } from "@/components/calculators/PhaseOneGuide";
 import { CompoundInterestArticle } from "@/components/calculators/CompoundInterestArticle";
 import { IncomeTaxArticle } from "@/components/calculators/IncomeTaxArticle";
 import { InvestmentArticle } from "@/components/calculators/InvestmentArticle";
@@ -59,6 +60,7 @@ export default function CalculatorEnginePage({
       {params.slug === "percentage-calculator" ? <PercentageGuide /> : null}
       <EverydayMoneyGuide slug={params.slug} />
       <PayAndSavingsGuide slug={params.slug} />
+      <PhaseOneGuide slug={params.slug} />
       {params.slug === "investment-calculator" ? <InvestmentArticle /> : null}
       {params.slug === "amortization-calculator" ? <AmortizationArticle /> : null}
       {params.slug === "compound-interest-calculator" ? <CompoundInterestArticle /> : params.slug === "income-tax-calculator" ? <IncomeTaxArticle /> : params.slug === "mortgage-calculator" ? <MortgageArticle /> : params.slug === "loan-calculator" ? <LoanArticle /> : params.slug === "retirement-calculator" ? <RetirementArticle /> : <CalculatorPageSections slug={params.slug} />}

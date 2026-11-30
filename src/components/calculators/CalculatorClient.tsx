@@ -31,7 +31,7 @@ export function CalculatorClient({ slug }: CalculatorClientProps) {
 
 
   return (
-    <div className="space-y-8">
+    <div data-phase-one-calculator className="space-y-8">
       <nav className="text-xs text-slate-500">
         <ol className="flex flex-wrap items-center gap-2">
           <li>

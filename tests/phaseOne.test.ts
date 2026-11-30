@@ -1,0 +1,59 @@
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+import { calendarAge, calendarDate, shiftCalendar, isoDate, fractionResult, datasetStats, durationMinutes, energyEstimate, circumferenceFat } from "../src/lib/phaseOneMath";
+import { evaluateExpression } from "../src/lib/mathExpression";
+import { findCalculatorBySlug } from "../src/calculators/calculatorRegistry";
+import { validateAll, getInitialValues, parseValues } from "../src/lib/calculatorEngine/calculatorEngine";
+import { phaseOneGuides } from "../src/calculators/phaseOneGuides";
+
+test("calendar arithmetic clamps month ends and preserves elapsed-day counts", () => {
+  assert.equal(isoDate(shiftCalendar(calendarDate("2026-01-31"),1,"months")),"2026-02-28");
+  assert.equal(isoDate(shiftCalendar(calendarDate("2024-02-29"),1,"years")),"2025-02-28");
+  assert.deepEqual(calendarAge("2026-01-31","2026-03-01"),{years:0,months:1,days:1,totalMonths:1,totalWeeks:4,totalDays:29});
+  assert.throws(()=>calendarDate("2026-02-30"));
+  assert.throws(()=>calendarAge("2026-03-01","2026-01-01"));
+  assert.equal(durationMinutes("2026-03-29T00:00","2026-03-29T03:00","wall"),180);
+});
+test("signed fractions preserve exact integers and reject zero division", () => {
+  assert.equal(fractionResult("3/4","1/8","+").simplifiedFraction,"7/8");
+  assert.equal(fractionResult("1/-2","1/4","+").simplifiedFraction,"-1/4");
+  assert.equal(fractionResult("9007199254740993/1","1/1","+").simplifiedFraction,"9007199254740994/1");
+  assert.throws(()=>fractionResult("1/0","1/2","+"));
+  assert.throws(()=>fractionResult("1/2","0/3","/"));
+});
+test("statistics distinguish sample/population and never discard bad observations", () => {
+  assert.deepEqual(datasetStats("2,4,4,4,5,5,7,9","population"),{mean:5,variance:4,standardDeviation:2});
+  assert.equal(datasetStats("2,4,4,4,5,5,7,9","sample").variance,4.571429);
+  assert.throws(()=>datasetStats("2, bad, 4","population"));
+  assert.throws(()=>datasetStats("1","sample"));
+  assert.equal(datasetStats("1","population").standardDeviation,0);
+});
+test("scientific precedence handles signed powers and invalid real domains", () => {
+  for (const [expression, expected] of [["2^-2",.25],["-2^2",-4],["(-2)^2",4],["2^3^2",512],["2*-3",-6],["sin(pi/2)",1],["log(100)",2],["1e3+2",1002]] as const) assert.equal(evaluateExpression(expression),expected);
+  for (const expression of ["1/0","sqrt(-1)","2(3)","1..2","sin 2","("]) assert.throws(()=>evaluateExpression(expression));
+});
+test("adult energy and tape models reject unusable inputs", () => {
+  assert.equal(energyEstimate({age:30,sex:"male",heightCm:180,weightKg:80,activityLevel:"moderate"}).tdee,2759);
+  assert.throws(()=>energyEstimate({age:12,sex:"male",heightCm:180,weightKg:80}));
+  assert.equal(circumferenceFat({sex:"male",heightCm:180,waistCm:90,neckCm:40}),18.4);
+  assert.throws(()=>circumferenceFat({sex:"male",heightCm:180,waistCm:30,neckCm:40}));
+});
+test("all 28 guides include methods, examples, limitations and source links", () => {
+  assert.equal(Object.keys(phaseOneGuides).length,28);
+  for (const [slug,guide] of Object.entries(phaseOneGuides)) {
+    assert.ok(findCalculatorBySlug(slug));
+    assert.ok(guide.terms.length>=3 && guide.sources.length>0);
+    for (const [,url] of guide.sources) assert.equal(new URL(url).protocol,"https:");
+  }
+});
+test("registry validation enforces adult age, total grading weights and dynamic units", () => {
+  for(const [slug,values,field] of [
+    ["bmi-calculator",{age:"17",unitSystem:"metric",heightCm:"170",weightKg:"70"},"age"],
+    ["grade-calculator",{currentGrade:"60",completedWeight:"60",desiredFinalGrade:"70",finalExamWeight:"30"},"finalExamWeight"],
+    ["unit-converter",{category:"temperature",value:"0",fromUnit:"meters",toUnit:"fahrenheit"},"fromUnit"]
+  ] as const) { const config=findCalculatorBySlug(slug)!; assert.ok(validateAll(config,{...getInitialValues(config),...values})[field]); }
+  const bmi=findCalculatorBySlug("bmi-calculator")!;
+  const v={...getInitialValues(bmi),age:"30",unitSystem:"uk",heightFeet:"5",heightInches:"7",weightStone:"11",weightExtraLbs:"0"};
+  assert.deepEqual(validateAll(bmi,v),{});
+  assert.equal(bmi.calculate(parseValues(bmi,v)).bmi,24.1);
+});

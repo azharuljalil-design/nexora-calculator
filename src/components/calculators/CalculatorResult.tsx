@@ -64,7 +64,7 @@ export function CalculatorResult({
               config.resultLabels?.[key] ?? key.replace(/_/g, " ");
 
             return (
-              <div key={key}>
+              <div key={key} data-result-key={key}>
                 {key === "overpaymentComparison" ? (
                   <h3 className="mb-3 mt-5 border-t border-slate-200 pt-5 text-sm font-semibold text-slate-800">
                     Overpayment comparison
@@ -74,7 +74,7 @@ export function CalculatorResult({
                   <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
                     {label}
                   </p>
-                  <p className="text-sm font-semibold text-text">
+                  <p data-result-value className="text-sm font-semibold text-text">
                     {formatResultValue(value)}
                   </p>
                 </div>
