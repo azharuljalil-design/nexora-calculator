@@ -1,3 +1,4 @@
+import { phaseTwoGuides } from "@/calculators/phaseTwoCalculators";
 import { phaseOneGuides } from "@/calculators/phaseOneGuides";
 import Link from "next/link";
 import { calculatorCategories } from "@/data/categories";
@@ -50,7 +51,7 @@ export function CalculatorPageSections({ slug }: CalculatorPageSectionsProps) {
   const calculator = findCalculatorBySlug(slug);
   const content = calculatorContentBySlug[slug];
   if (!calculator) return null;
-  const hasDetailedGuide = ["percentage-calculator", "vat-calculator", "tip-calculator", "savings-calculator", "salary-to-hourly-calculator", "hourly-to-salary-calculator"].includes(slug) || Boolean(phaseOneGuides[slug]);
+  const hasDetailedGuide = ["percentage-calculator", "vat-calculator", "tip-calculator", "savings-calculator", "salary-to-hourly-calculator", "hourly-to-salary-calculator"].includes(slug) || Boolean(phaseOneGuides[slug] ?? phaseTwoGuides[slug]);
 
   const category =
     calculatorCategories.find((c) => c.name === calculator.category) ?? null;

@@ -1,9 +1,10 @@
+import { phaseTwoGuides } from "@/calculators/phaseTwoCalculators";
 import Link from "next/link";
 import { phaseOneGuides } from "@/calculators/phaseOneGuides";
 import { findCalculatorBySlug } from "@/calculators/calculatorRegistry";
 
 export function PhaseOneGuide({ slug }: { slug: string }) {
-  const guide = phaseOneGuides[slug];
+  const guide = phaseOneGuides[slug] ?? phaseTwoGuides[slug];
   if (!guide) return null;
   const name = findCalculatorBySlug(slug)?.name ?? "Calculator";
   return <article data-phase-one-guide className="min-w-0 space-y-7 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700 sm:p-8">

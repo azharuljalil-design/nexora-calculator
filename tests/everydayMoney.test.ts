@@ -1,3 +1,5 @@
+import { phaseTwoCalculators } from "../src/calculators/phaseTwoCalculators";
+import { parseValues, validateAll } from "../src/lib/calculatorEngine/calculatorEngine";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { calculateTipSummary, calculateVatSummary, MAX_EVERYDAY_AMOUNT } from "../src/lib/everydayMoney";
@@ -54,4 +56,32 @@ test("tips support zero bills and zero tips but reject fractional or invalid gue
   }
   assert.throws(() => calculateTipSummary(-1, 10, 2), RangeError);
   assert.throws(() => calculateTipSummary(10, 101, 2), RangeError);
+});
+
+test("percentage change reports signed movements and rejects a zero baseline", () => {
+  const calculator = phaseTwoCalculators.find(({ slug }) => slug === "percentage-change-calculator")!;
+  assert.equal(calculator.calculate({ original: 100, updated: 75 }).change, "-25%");
+  assert.equal(calculator.calculate({ original: 100, updated: 0 }).change, "-100%");
+  assert.equal(calculator.calculate({ original: 100, updated: 100 }).direction, "No change");
+  assert.ok(validateAll(calculator, { original: "0", updated: "100" }).original);
+});
+
+test("discount reconciles original price, half-penny saving and sale price", () => {
+  const calculator = phaseTwoCalculators.find(({ slug }) => slug === "discount-calculator")!;
+  assert.deepEqual(calculator.calculate({ price: 0.01, rate: 50 }), {
+    originalPrice: "£0.01", salePrice: "£0.00", saving: "£0.01"
+  });
+  assert.equal(calculator.calculate({ price: 60, rate: 100 }).salePrice, "£0.00");
+  assert.ok(validateAll(calculator, { price: "60", rate: "101" }).rate);
+});
+
+test("unit prices compare equivalent packs and reject invalid quantities", () => {
+  const calculator = phaseTwoCalculators.find(({ slug }) => slug === "unit-price-calculator")!;
+  const values = { unit: "millilitres", priceA: "3", quantityA: "600", priceB: "4", quantityB: "800" };
+  assert.deepEqual(validateAll(calculator, values), {});
+  assert.deepEqual(calculator.calculate(parseValues(calculator, values)), {
+    unitPriceA: "£0.50 per 100 ml", unitPriceB: "£0.50 per 100 ml", comparison: "Same unit price"
+  });
+  assert.ok(validateAll(calculator, { ...values, quantityA: "0" }).quantityA);
+  assert.ok(validateAll(calculator, { ...values, unit: "items", quantityA: "2.5" }).quantityA);
 });

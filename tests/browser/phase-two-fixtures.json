@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "percentage-change-calculator",
+    "values": {
+      "original": "80",
+      "updated": "100"
+    },
+    "expected": {
+      "change": "25%",
+      "difference": "20",
+      "direction": "Increase"
+    },
+    "invalid": {
+      "input": "original",
+      "value": "0"
+    }
+  },
+  {
+    "slug": "discount-calculator",
+    "values": {
+      "price": "60",
+      "rate": "25"
+    },
+    "expected": {
+      "salePrice": "£45.00",
+      "saving": "£15.00",
+      "originalPrice": "£60.00"
+    },
+    "invalid": {
+      "input": "rate",
+      "value": "101"
+    }
+  },
+  {
+    "slug": "unit-price-calculator",
+    "values": {
+      "unit": "grams",
+      "priceA": "3",
+      "quantityA": "600",
+      "priceB": "4.40",
+      "quantityB": "800"
+    },
+    "expected": {
+      "unitPriceA": "£0.50 per 100 g",
+      "unitPriceB": "£0.55 per 100 g",
+      "comparison": "Pack A costs less per unit"
+    },
+    "invalid": {
+      "input": "quantityA",
+      "value": "0"
+    }
+  }
+]
