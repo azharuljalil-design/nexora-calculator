@@ -1,4 +1,4 @@
-import { phaseTwoCalculators } from "../src/calculators/phaseTwoCalculators";
+import { phaseTwoAdditional, phaseTwoCalculators } from "../src/calculators/phaseTwoCalculators";
 import { parseValues, validateAll } from "../src/lib/calculatorEngine/calculatorEngine";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
@@ -84,4 +84,28 @@ test("unit prices compare equivalent packs and reject invalid quantities", () =>
   });
   assert.ok(validateAll(calculator, { ...values, quantityA: "0" }).quantityA);
   assert.ok(validateAll(calculator, { ...values, unit: "items", quantityA: "2.5" }).quantityA);
+});
+
+test("all 47 additional calculators validate and reproduce their documented examples", () => {
+  assert.equal(phaseTwoAdditional.length, 47);
+  assert.equal(new Set(phaseTwoCalculators.map(({ slug }) => slug)).size, 50);
+  for (const { config, guide, example } of phaseTwoAdditional) {
+    assert.deepEqual(validateAll(config, example.values), {}, config.slug);
+    assert.equal(config.calculate(parseValues(config, example.values)).result, example.expected, config.slug);
+    assert.ok(guide.background && guide.method && guide.limits && guide.terms.length >= 3 && guide.sources.length > 0, config.slug);
+    for (const [, url] of guide.sources) assert.equal(new URL(url).protocol, "https:");
+    const required = config.inputs.find(input => input.required)!;
+    assert.ok(validateAll(config, { ...example.values, [required.name]: "" })[required.name], config.slug);
+  }
+});
+
+test("new calculation models handle ties, no real roots, absolute zero and exact large integers", () => {
+  const calculate = (slug: string) => phaseTwoCalculators.find(config => config.slug === slug)!.calculate;
+  assert.equal(calculate("mode-calculator")({ data: "1,1,4,4" }).result, "1, 4");
+  assert.throws(() => calculate("mean-calculator")({ data: "1,not-a-number,3" }), RangeError);
+  assert.equal(calculate("quadratic-equation-calculator")({ a: 1, b: 0, c: 1 }).result, "No real roots");
+  assert.equal(calculate("least-common-multiple-calculator")({ a: 999999999, b: 1000000000 }).result, "999999999000000000");
+  assert.equal(calculate("temperature-converter")({ amount: -459.67, from: "f", to: "k" }).result, "0 K");
+  const temperature = phaseTwoCalculators.find(config => config.slug === "temperature-converter")!;
+  assert.ok(validateAll(temperature, { amount: "-1", from: "k", to: "f" }).amount);
 });

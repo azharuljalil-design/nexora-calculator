@@ -1,53 +1,52 @@
 [
-  {
-    "slug": "percentage-change-calculator",
-    "values": {
-      "original": "80",
-      "updated": "100"
-    },
-    "expected": {
-      "change": "25%",
-      "difference": "20",
-      "direction": "Increase"
-    },
-    "invalid": {
-      "input": "original",
-      "value": "0"
-    }
-  },
-  {
-    "slug": "discount-calculator",
-    "values": {
-      "price": "60",
-      "rate": "25"
-    },
-    "expected": {
-      "salePrice": "£45.00",
-      "saving": "£15.00",
-      "originalPrice": "£60.00"
-    },
-    "invalid": {
-      "input": "rate",
-      "value": "101"
-    }
-  },
-  {
-    "slug": "unit-price-calculator",
-    "values": {
-      "unit": "grams",
-      "priceA": "3",
-      "quantityA": "600",
-      "priceB": "4.40",
-      "quantityB": "800"
-    },
-    "expected": {
-      "unitPriceA": "£0.50 per 100 g",
-      "unitPriceB": "£0.55 per 100 g",
-      "comparison": "Pack A costs less per unit"
-    },
-    "invalid": {
-      "input": "quantityA",
-      "value": "0"
-    }
-  }
+  {"slug":"percentage-change-calculator","values":{"original":"80","updated":"100"},"expected":{"change":"25%","difference":"20","direction":"Increase"},"invalid":{"input":"original","value":"0"}},
+  {"slug":"discount-calculator","values":{"price":"60","rate":"25"},"expected":{"salePrice":"£45.00","saving":"£15.00","originalPrice":"£60.00"},"invalid":{"input":"rate","value":"101"}},
+  {"slug":"unit-price-calculator","values":{"unit":"grams","priceA":"3","quantityA":"600","priceB":"4.40","quantityB":"800"},"expected":{"unitPriceA":"£0.50 per 100 g","unitPriceB":"£0.55 per 100 g","comparison":"Pack A costs less per unit"},"invalid":{"input":"quantityA","value":"0"}},
+  {"slug":"mean-calculator","values":{"data":"2, 3, 3, 8"},"expected":{"result":"4"}},
+  {"slug":"median-calculator","values":{"data":"2, 3, 3, 8"},"expected":{"result":"3"}},
+  {"slug":"mode-calculator","values":{"data":"2, 3, 3, 8"},"expected":{"result":"3"}},
+  {"slug":"range-calculator","values":{"data":"2, 3, 3, 8"},"expected":{"result":"6"}},
+  {"slug":"weighted-average-calculator","values":{"a":"80","wa":"3","b":"60","wb":"1"},"expected":{"result":"75"}},
+  {"slug":"ratio-calculator","values":{"a":"12","b":"18"},"expected":{"result":"2:3"}},
+  {"slug":"proportion-calculator","values":{"a":"2","b":"5","c":"6"},"expected":{"result":"15"}},
+  {"slug":"greatest-common-divisor-calculator","values":{"a":"12","b":"18"},"expected":{"result":"6"}},
+  {"slug":"least-common-multiple-calculator","values":{"a":"4","b":"6"},"expected":{"result":"12"}},
+  {"slug":"prime-number-checker","values":{"n":"13"},"expected":{"result":"Prime"}},
+  {"slug":"factors-calculator","values":{"n":"12"},"expected":{"result":"1, 2, 3, 4, 6, 12"}},
+  {"slug":"factorial-calculator","values":{"n":"5"},"expected":{"result":"120"}},
+  {"slug":"combination-calculator","values":{"n":"5","r":"2"},"expected":{"result":"10"}},
+  {"slug":"permutation-calculator","values":{"n":"5","r":"2"},"expected":{"result":"20"}},
+  {"slug":"quadratic-equation-calculator","values":{"a":"1","b":"-5","c":"6"},"expected":{"result":"2, 3"}},
+  {"slug":"circle-area-calculator","values":{"d0":"2"},"expected":{"result":"12.5663706144"}},
+  {"slug":"rectangle-area-calculator","values":{"d0":"5","d1":"3"},"expected":{"result":"15"}},
+  {"slug":"triangle-area-calculator","values":{"d0":"6","d1":"4"},"expected":{"result":"12"}},
+  {"slug":"pythagorean-theorem-calculator","values":{"d0":"3","d1":"4"},"expected":{"result":"5"}},
+  {"slug":"trapezium-area-calculator","values":{"d0":"8","d1":"4","d2":"3"},"expected":{"result":"18"}},
+  {"slug":"parallelogram-area-calculator","values":{"d0":"7","d1":"3"},"expected":{"result":"21"}},
+  {"slug":"ellipse-area-calculator","values":{"d0":"4","d1":"2"},"expected":{"result":"25.1327412287"}},
+  {"slug":"regular-polygon-area-calculator","values":{"sides":"4","side":"2"},"expected":{"result":"4"}},
+  {"slug":"cube-volume-calculator","values":{"d0":"3"},"expected":{"result":"27"}},
+  {"slug":"cuboid-volume-calculator","values":{"d0":"5","d1":"3","d2":"2"},"expected":{"result":"30"}},
+  {"slug":"cylinder-volume-calculator","values":{"d0":"2","d1":"3"},"expected":{"result":"37.6991118431"}},
+  {"slug":"sphere-volume-calculator","values":{"d0":"3"},"expected":{"result":"113.097335529"}},
+  {"slug":"temperature-converter","values":{"amount":"100","from":"c","to":"f"},"expected":{"result":"212 °F"}},
+  {"slug":"speed-converter","values":{"from":"ms","to":"kmh","amount":"10"},"expected":{"result":"36 km/h"}},
+  {"slug":"area-converter","values":{"from":"ha","to":"m2","amount":"1"},"expected":{"result":"10000 m²"}},
+  {"slug":"volume-converter","values":{"from":"ukgal","to":"l","amount":"1"},"expected":{"result":"4.54609 L"}},
+  {"slug":"pressure-converter","values":{"from":"bar","to":"kpa","amount":"2"},"expected":{"result":"200 kPa"}},
+  {"slug":"energy-converter","values":{"from":"kwh","to":"kj","amount":"1"},"expected":{"result":"3600 kJ"}},
+  {"slug":"power-converter","values":{"from":"kw","to":"w","amount":"1.5"},"expected":{"result":"1500 W"}},
+  {"slug":"data-storage-converter","values":{"from":"gib","to":"mib","amount":"1"},"expected":{"result":"1024 MiB"}},
+  {"slug":"fuel-economy-converter","values":{"amount":"50","from":"uk","to":"litres"},"expected":{"result":"5.64961872664 L/100 km"}},
+  {"slug":"angle-converter","values":{"from":"turn","to":"deg","amount":"0.5"},"expected":{"result":"180 °"}},
+  {"slug":"time-unit-converter","values":{"from":"h","to":"min","amount":"1.5"},"expected":{"result":"90 min"}},
+  {"slug":"cooking-volume-converter","values":{"from":"tbsp","to":"ml","amount":"2"},"expected":{"result":"30 ml"}},
+  {"slug":"paint-coverage-calculator","values":{"area":"40","coats":"2","coverage":"10"},"expected":{"result":"8 L"}},
+  {"slug":"flooring-calculator","values":{"length":"5","width":"4","pack":"2","extra":"10"},"expected":{"result":"11"}},
+  {"slug":"concrete-volume-calculator","values":{"length":"5","width":"4","depth":"10","extra":"10"},"expected":{"result":"2.2 m³"}},
+  {"slug":"fuel-cost-calculator","values":{"miles":"100","mpg":"50","price":"1.50"},"expected":{"result":"£13.64"}},
+  {"slug":"electricity-cost-calculator","values":{"watts":"1000","hours":"2","rate":"30"},"expected":{"result":"£0.60"}},
+  {"slug":"travel-time-calculator","values":{"distance":"120","speed":"60"},"expected":{"result":"120 min"}},
+  {"slug":"recipe-scaling-calculator","values":{"amount":"200","original":"4","target":"6"},"expected":{"result":"300"}},
+  {"slug":"screen-aspect-ratio-calculator","values":{"width":"1920","height":"1080"},"expected":{"result":"16:9"}}
 ]
