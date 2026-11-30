@@ -11,6 +11,41 @@ type CalculatorPageSectionsProps = {
   slug: string;
 };
 
+export function CalculatorBreadcrumbJsonLd({ slug }: CalculatorPageSectionsProps) {
+  const calculator = findCalculatorBySlug(slug);
+  if (!calculator) return null;
+
+  const category = calculatorCategories.find((item) => item.name === calculator.category);
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${siteConfig.url}/`
+      },
+      category
+        ? {
+            "@type": "ListItem",
+            position: 2,
+            name: category.name,
+            item: `${siteConfig.url}${routes.category(category.id)}`
+          }
+        : null,
+      {
+        "@type": "ListItem",
+        position: category ? 3 : 2,
+        name: calculator.name,
+        item: `${siteConfig.url}${routes.calculator(calculator.slug)}`
+      }
+    ].filter(Boolean)
+  };
+
+  return <JsonLd data={breadcrumbLd} />;
+}
+
 export function CalculatorPageSections({ slug }: CalculatorPageSectionsProps) {
   const calculator = findCalculatorBySlug(slug);
   const content = calculatorContentBySlug[slug];
@@ -42,35 +77,8 @@ export function CalculatorPageSections({ slug }: CalculatorPageSectionsProps) {
     ).values()
   ).filter((cat) => cat.name !== category?.name);
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteConfig.url}/`
-      },
-      category
-        ? {
-            "@type": "ListItem",
-            position: 2,
-            name: category.name,
-            item: `${siteConfig.url}${routes.category(category.id)}`
-          }
-        : null,
-      {
-        "@type": "ListItem",
-        position: category ? 3 : 2,
-        name: calculator.name,
-        item: `${siteConfig.url}${routes.calculator(calculator.slug)}`
-      }
-    ].filter(Boolean)
-  };
-
   const faqLd =
-    content.faqs.length > 0
+    content && content.faqs.length > 0
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -84,7 +92,6 @@ export function CalculatorPageSections({ slug }: CalculatorPageSectionsProps) {
 
   return (
     <div className="space-y-10">
-      <JsonLd data={breadcrumbLd} />
       {faqLd ? <JsonLd data={faqLd} /> : null}
 
       {!hasDetailedGuide ? <>

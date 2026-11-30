@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { routes } from "@/lib/routes";
 
-const Table = ({ headers, rows }: { headers: string[]; rows: string[][] }) => <div className="overflow-x-auto"><table className="w-full min-w-[36rem] border-collapse text-left text-sm"><thead className="bg-blue-700 text-white"><tr>{headers.map(h => <th key={h} scope="col" className="border border-blue-800 px-3 py-2">{h}</th>)}</tr></thead><tbody>{rows.map((row,i) => <tr key={i} className="odd:bg-white even:bg-slate-50">{row.map((cell,j) => j === 0 ? <th key={j} scope="row" className="border border-slate-200 px-3 py-2 font-medium">{cell}</th> : <td key={j} className="border border-slate-200 px-3 py-2">{cell}</td>)}</tr>)}</tbody></table></div>;
+const Table = ({ headers, rows }: { headers: string[]; rows: string[][] }) => <div className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" role="region" aria-label={headers.join(", ")} tabIndex={0}><table className="w-full min-w-[36rem] border-collapse text-left text-sm"><thead className="bg-blue-700 text-white"><tr>{headers.map(h => <th key={h} scope="col" className="border border-blue-800 px-3 py-2">{h}</th>)}</tr></thead><tbody>{rows.map((row,i) => <tr key={i} className="odd:bg-white even:bg-slate-50">{row.map((cell,j) => j === 0 ? <th key={j} scope="row" className="border border-slate-200 px-3 py-2 font-medium">{cell}</th> : <td key={j} className="border border-slate-200 px-3 py-2">{cell}</td>)}</tr>)}</tbody></table></div>;
 const A = ({ children }: { children: React.ReactNode }) => <Link href={routes.calculator("amortization-calculator")} className="font-semibold">{children}</Link>;
 
 export function LoanArticle() {

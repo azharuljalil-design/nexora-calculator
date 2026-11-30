@@ -26,11 +26,6 @@ export function IncomeTaxArticle() {
   return (
     <article className="min-w-0 space-y-8 text-base leading-7 text-slate-700" aria-label="UK Income Tax guide for 2026/27">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: incomeTaxFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.url}/` },
-        { "@type": "ListItem", position: 2, name: "Financial Calculators", item: `${siteConfig.url}/category/financial` },
-        { "@type": "ListItem", position: 3, name: "UK Income Tax Calculator", item: `${siteConfig.url}/calculators/income-tax-calculator` }
-      ] }} />
       <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
         <p className="font-semibold">Tax figures: verification pending</p>
         <p className="mt-2">The supplied 2026/27 figures are retained below. Access to official HMRC and Scottish Government guidance was blocked during review, so these figures have not been independently verified for this update. Complete that check before publication.</p>

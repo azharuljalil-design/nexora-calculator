@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
 type SiteErrorBoundaryProps = {
@@ -36,24 +37,36 @@ export class SiteErrorBoundary extends Component<
             calculator library and open calculators directly.
           </p>
           <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium">
-            <a
+            <Link
               href="/calculators"
+              onNavigate={(event) => {
+                event.preventDefault();
+                window.location.assign("/calculators");
+              }}
               className="rounded-xl bg-primary px-4 py-2 text-white hover:bg-primary/90"
             >
               Browse all calculators
-            </a>
-            <a
+            </Link>
+            <Link
               href="/category/math"
+              onNavigate={(event) => {
+                event.preventDefault();
+                window.location.assign("/category/math");
+              }}
               className="rounded-xl border border-slate-200 px-4 py-2 text-slate-700 hover:border-primary hover:text-primary"
             >
               Math calculators
-            </a>
-            <a
+            </Link>
+            <Link
               href="/about"
+              onNavigate={(event) => {
+                event.preventDefault();
+                window.location.assign("/about");
+              }}
               className="rounded-xl border border-slate-200 px-4 py-2 text-slate-700 hover:border-primary hover:text-primary"
             >
               About
-            </a>
+            </Link>
           </div>
         </section>
       );

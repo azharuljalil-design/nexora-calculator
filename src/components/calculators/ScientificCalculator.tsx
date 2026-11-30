@@ -112,7 +112,7 @@ export function ScientificCalculator({
           <div className="space-y-1">
             <label htmlFor={`${config.slug}-expression`} className="flex items-center justify-between text-xs font-medium text-slate-700">
               <span>Expression</span>
-              <span className="text-[11px] font-normal text-slate-400">
+              <span className="text-[11px] font-normal text-slate-600">
                 {inputConfig && isInputRequired(inputConfig, engine.values)
                   ? "Required"
                   : "Optional"}

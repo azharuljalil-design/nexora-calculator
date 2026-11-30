@@ -1933,13 +1933,24 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
   }
 };
 
+const energyMetadata: Record<string, Pick<CalculatorContent, "metaTitle" | "metaDescription">> = {
+  "calorie-calculator": {
+    metaTitle: "Calorie Calculator | Daily Energy Estimate",
+    metaDescription: "Estimate how many calories an adult uses per day in kcal and compare activity levels using the Mifflin–St Jeor equation."
+  },
+  "tdee-calculator": {
+    metaTitle: "TDEE Calculator | Total Daily Energy Expenditure",
+    metaDescription: "Estimate total daily energy expenditure from resting energy and an activity factor. Compare adult TDEE estimates across activity levels."
+  }
+};
+
 // Keep metadata, visible FAQs and FAQ structured data aligned with the audited behaviour.
 for (const [slug, guide] of Object.entries(phaseOneGuides)) {
  const content = calculatorContentBySlug[slug];
  const calculator = findCalculatorBySlug(slug);
  if (!content || !calculator) continue;
- content.metaTitle = `${calculator.name} | Formula & Worked Example`;
- content.metaDescription = calculator.description.slice(0,160);
+ content.metaTitle = energyMetadata[slug]?.metaTitle ?? `${calculator.name} | Formula & Worked Example`;
+ content.metaDescription = energyMetadata[slug]?.metaDescription ?? calculator.description.slice(0,160);
  content.whatItDoes = [calculator.description];
  content.methodology = [guide.method];
  content.example = {scenario: guide.example, steps: [], result: guide.example};
