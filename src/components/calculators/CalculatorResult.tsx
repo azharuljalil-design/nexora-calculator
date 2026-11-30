@@ -74,7 +74,7 @@ export function CalculatorResult({
                   <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
                     {label}
                   </p>
-                  <p data-result-value className="text-sm font-semibold text-text">
+                  <p data-result-value className="text-sm font-semibold text-text [overflow-wrap:anywhere]">
                     {formatResultValue(value)}
                   </p>
                 </div>

@@ -1,3 +1,7 @@
+import { phaseTwoMath } from "./phaseTwoMath";
+import { phaseTwoGeometry } from "./phaseTwoGeometry";
+import { phaseTwoConversions } from "./phaseTwoConversions";
+import { phaseTwoPractical } from "./phaseTwoPractical";
 import { MAX_EVERYDAY_AMOUNT } from "../lib/everydayMoney";
 import { formatCurrency } from "../lib/format";
 import type { CalculatorConfig, NumberInputConfig } from "@/types/calculatorTypes";
@@ -30,7 +34,10 @@ const unitCurrency = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 4
 });
 
+export const phaseTwoAdditional = [...phaseTwoMath, ...phaseTwoGeometry, ...phaseTwoConversions, ...phaseTwoPractical];
+
 export const phaseTwoCalculators: CalculatorConfig[] = [
+  ...phaseTwoAdditional.map(({ config }) => config),
   {
     slug: "percentage-change-calculator",
     name: "Percentage Change Calculator",
@@ -113,8 +120,9 @@ export const phaseTwoCalculators: CalculatorConfig[] = [
 ];
 
 export const phaseTwoGuides: Record<string, PhaseOneGuideData> = {
+  ...Object.fromEntries(phaseTwoAdditional.map(({ config, guide }) => [config.slug, guide])),
   "percentage-change-calculator": {
-    background: "Percentage change puts movements of different sizes on a common scale. It is useful when comparing prices, scores and other quantities with different starting points.",
+    background: "The percent sign developed from historical abbreviations for per hundred. Expressing changes per hundred lets people compare movements with different starting values.",
     method: "Subtract the original value from the new value. Divide the difference by the original value and multiply by 100.",
     example: "A value rises from 80 to 100. The difference is 20, and 20 ÷ 80 × 100 gives a 25% increase.",
     limits: "The original value must be positive and the new value must be non-negative. A zero baseline has no defined percentage change. Reversing a change uses a different baseline, so a rise of 25% reverses with a fall of 20%.",
@@ -124,10 +132,10 @@ export const phaseTwoGuides: Record<string, PhaseOneGuideData> = {
       ["Signed difference", "The new value minus the original value.", "75 − 100 = −25."],
       ["Percentage point", "The arithmetic difference between two percentages.", "From 5% to 6% is 1 percentage point and a 20% relative increase."]
     ],
-    sources: [["Open University: calculating percentage change", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=87283&section=_unit2.5.2"]]
+    sources: [["University of St Andrews: history of fraction and percent notation", "https://mathshistory.st-andrews.ac.uk/Miller/mathsym/fractions/"], ["Open University: calculating percentage change", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=87283&section=_unit2.5.2"]]
   },
   "discount-calculator": {
-    background: "A percentage discount reduces a price by a fraction of its original amount. This is the same arithmetic as a percentage decrease applied to a shop price.",
+    background: "Merchant arithmetic used fractions of a price to calculate reductions and allowances. The modern percentage discount expresses the same reduction as a share per hundred.",
     method: "Multiply the original price by the discount percentage divided by 100. Round the saving to the nearest penny, with half pennies rounded up, and subtract it from the original price.",
     example: "A £60.00 item with 25% off saves £15.00 and costs £45.00.",
     limits: "This model applies one percentage and uses the entered price as the starting point. Check the retailer's rounding policy, delivery charges and any offer conditions separately.",
@@ -140,7 +148,7 @@ export const phaseTwoGuides: Record<string, PhaseOneGuideData> = {
     sources: [["Open University: decreasing by a percentage", "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/ratio-proportion-and-percentages/content-section-5.4"]]
   },
   "unit-price-calculator": {
-    background: "UK supermarket shelf labels often show prices on a common weight or volume basis. Comparing that unit price can show which pack is cheaper for the same quantity.",
+    background: "The UK Price Marking Order 2004 established unit-pricing rules for many retail goods. In 2023 and 2024, the Competition and Markets Authority reviewed grocery unit pricing and how shoppers use it.",
     method: "Divide each pack price by its quantity. Multiply by 100 for grams or millilitres, or use the result directly for a per-item comparison.",
     example: "A £3.00 pack of 600 g costs £0.50 per 100 g. A £4.40 pack of 800 g costs £0.55 per 100 g, so Pack A costs less per unit.",
     limits: "Use the same quantity unit for both packs and compare equivalent products. Convert kilograms to grams or litres to millilitres before entering them. The result compares price alone and uses values before display rounding.",
@@ -150,6 +158,6 @@ export const phaseTwoGuides: Record<string, PhaseOneGuideData> = {
       ["Pack quantity", "The total amount in that pack.", "600 g."],
       ["Unit price", "The cost of a stated common quantity.", "£0.50 per 100 g."]
     ],
-    sources: [["Competition and Markets Authority: unit pricing", "https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers"]]
+    sources: [["Competition and Markets Authority: grocery unit-pricing review", "https://www.gov.uk/cma-cases/unit-pricing"], ["Competition and Markets Authority: unit pricing", "https://www.gov.uk/government/publications/unit-pricing-information-for-consumers/unit-pricing-information-for-consumers"]]
   }
 };
