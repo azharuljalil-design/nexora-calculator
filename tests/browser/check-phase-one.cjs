@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const fixtures = require("./phase-one-fixtures.json");
+const fixtures = [...require("./phase-one-fixtures.json"), ...require("./phase-two-fixtures.json")];
 
 module.exports = function phaseOneChecks({ origin, output }) {
   return Object.fromEntries(fixtures.map(fixture => [fixture.slug, async (page, size) => {
@@ -43,6 +43,14 @@ module.exports = function phaseOneChecks({ origin, output }) {
     await page.screenshot({path:path.join(output,`${fixture.slug}-${size}-full.png`),fullPage:true});
     await page.screenshot({path:path.join(output,`${fixture.slug}-${size}-viewport.png`)});
     const value = key=>page.locator(`[data-result-key="${key}"] [data-result-value]`);
+    if (fixture.invalid) {
+      const input = page.locator('#' + fixture.slug + '-' + fixture.invalid.input);
+      await input.fill(fixture.invalid.value);
+      await submit();
+      assert.equal(await input.evaluate(el => el.validity.valid), false);
+      await page.getByRole("button", { name: "Reset", exact: true }).click();
+      assert.equal(await page.locator('[data-result-value]').count(), 0);
+    }
     if(fixture.slug === "time-duration-calculator") {
       await page.locator('#time-duration-calculator-timeBasis').selectOption('device');await submit();
       assert.equal(await value('totalMinutes').textContent(),'120',"UK daylight-saving elapsed minutes");

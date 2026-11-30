@@ -1,3 +1,4 @@
+import { phaseTwoGuides } from "./phaseTwoCalculators";
 import { phaseOneGuides } from "./phaseOneGuides";
 import { findCalculatorBySlug } from "./calculatorRegistry";
 import { compoundInterestFaqs } from "./compoundInterestArticleContent";
@@ -740,7 +741,7 @@ export const calculatorContentBySlug: Record<string, CalculatorContent> = {
 
   "tip-calculator": {
     slug: "tip-calculator",
-    metaTitle: "UK Tip Calculator & Bill Splitter | Tips and Equal Shares",
+    metaTitle: "UK Tip Calculator & Bill Splitter",
     metaDescription:
       "Calculate tip amount, total bill, and per-person cost in GBP, EUR, or USD.",
     whatItDoes: [
@@ -1945,16 +1946,27 @@ const energyMetadata: Record<string, Pick<CalculatorContent, "metaTitle" | "meta
 };
 
 // Keep metadata, visible FAQs and FAQ structured data aligned with the audited behaviour.
-for (const [slug, guide] of Object.entries(phaseOneGuides)) {
- const content = calculatorContentBySlug[slug];
- const calculator = findCalculatorBySlug(slug);
- if (!content || !calculator) continue;
- content.metaTitle = energyMetadata[slug]?.metaTitle ?? `${calculator.name} | Formula & Worked Example`;
- content.metaDescription = energyMetadata[slug]?.metaDescription ?? calculator.description.slice(0,160);
- content.whatItDoes = [calculator.description];
- content.methodology = [guide.method];
- content.example = {scenario: guide.example, steps: [], result: guide.example};
- content.mistakesOrLimitations = [guide.limits];
- content.disclaimer = guide.limits;
- content.faqs = [{question:`How does the ${calculator.name} work?`, answer:guide.method}, {question:"What assumptions should I check?", answer:guide.limits}, {question:"How should I interpret the example?",answer:guide.example}];
+for (const [slug, guide] of Object.entries({ ...phaseOneGuides, ...phaseTwoGuides })) {
+  const calculator = findCalculatorBySlug(slug);
+  if (!calculator) continue;
+
+  calculatorContentBySlug[slug] = {
+    ...calculatorContentBySlug[slug],
+    howToUse: calculatorContentBySlug[slug]?.howToUse ?? [],
+    slug,
+    metaTitle: energyMetadata[slug]?.metaTitle ?? (phaseTwoGuides[slug]
+      ? calculator.name
+      : `${calculator.name} | Formula & Worked Example`),
+    metaDescription: energyMetadata[slug]?.metaDescription ?? calculator.description.slice(0, 160),
+    whatItDoes: [calculator.description],
+    methodology: [guide.method],
+    example: { scenario: guide.example, steps: [], result: guide.example },
+    mistakesOrLimitations: [guide.limits],
+    disclaimer: guide.limits,
+    faqs: [
+      { question: `How does the ${calculator.name} work?`, answer: guide.method },
+      { question: "What assumptions should I check?", answer: guide.limits },
+      { question: "How should I interpret the example?", answer: guide.example }
+    ]
+  };
 }

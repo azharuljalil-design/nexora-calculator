@@ -1,3 +1,4 @@
+import { phaseTwoCalculators } from "./phaseTwoCalculators";
 import { calculateGrossPay, calculatePayFromAnnual, projectSavings } from "@/lib/payAndSavings";
 import { applyPhaseOneAudit } from "./phaseOneAudit";
 import { calculateIncomeTax, TAX_YEAR, REGIONS, type TaxRegion, type IncomePeriod } from "@/lib/incomeTax";
@@ -2220,6 +2221,7 @@ export const calculatorRegistry: CalculatorConfig[] = [
 ];
 
 applyPhaseOneAudit(calculatorRegistry);
+calculatorRegistry.push(...phaseTwoCalculators);
 
 // Ensure every calculator page has 4-6 safe, closely related internal links.
 // We do this centrally so we don't have to manually tune `relatedSlugs` for every entry.
