@@ -71,7 +71,7 @@ export function CalculatorResult({
                   </h3>
                 ) : null}
                 <div className="rounded-xl bg-primary/5 px-3 py-2 text-xs">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-slate-600">
                     {label}
                   </p>
                   <p data-result-value className="text-sm font-semibold text-text [overflow-wrap:anywhere]">
