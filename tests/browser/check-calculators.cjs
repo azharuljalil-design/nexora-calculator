@@ -39,6 +39,20 @@ async function checkLayoutAndCapture(page, name) {
   await chart.first().waitFor();
   const image = chart.first().getByRole("img");
   assert.ok((await image.getAttribute("aria-label"))?.length > 20, "Chart needs a textual description.");
+  assert.equal(await page.getByRole("heading", { name: /^What the .+ does$/ }).count(), 0, "The detailed guide should replace repeated introductory sections.");
+  assert.ok(await page.locator("details").count(), "Keep the existing FAQs available.");
+  if (name.endsWith("mobile")) {
+    const table = page.locator("article table");
+    const accessible = await table.evaluate((element) => {
+      const container = element.parentElement;
+      container.scrollLeft = container.scrollWidth;
+      return { moved: container.scrollLeft > 0, exampleRight: element.querySelector("thead th:last-child").getBoundingClientRect().right, containerRight: container.getBoundingClientRect().right };
+    });
+    assert.ok(accessible.moved && accessible.exampleRight <= accessible.containerRight + 1, "Mobile readers must be able to scroll to the glossary examples.");
+    await table.locator("..").screenshot({ path: path.join(output, `${name}-glossary.png`) });
+    await table.evaluate((element) => { element.parentElement.scrollLeft = 0; });
+    await page.evaluate(() => scrollTo(0, 0));
+  }
   await page.screenshot({ path: path.join(output, `${name}-full.png`), fullPage: true });
   await page.screenshot({ path: path.join(output, `${name}-viewport.png`) });
 }

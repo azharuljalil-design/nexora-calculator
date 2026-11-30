@@ -33,6 +33,7 @@ export function EverydayMoneyGuide({ slug }: { slug: string }) {
       </section>
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-slate-900">Key terms with worked examples</h3>
+        <p className="text-sm md:hidden">Scroll the table sideways to read the examples.</p>
         <div className="overflow-x-auto rounded-xl border border-slate-200"><table className="w-full min-w-[36rem] text-left text-sm leading-6">
           <caption className="sr-only">{vat ? "VAT" : "Tipping"} terms and examples</caption>
           <thead className="bg-slate-100 text-slate-900"><tr><th scope="col" className="p-4">Term</th><th scope="col" className="p-4">Meaning</th><th scope="col" className="p-4">Example</th></tr></thead>

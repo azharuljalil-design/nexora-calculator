@@ -21,6 +21,7 @@ export function PercentageGuide() {
       </section>
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-slate-900">Percentage terminology with examples</h3>
+        <p className="text-sm md:hidden">Scroll the table sideways to read the examples.</p>
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="w-full min-w-[36rem] text-left text-sm leading-6">
             <caption className="sr-only">Terms used in percentage calculations</caption>
@@ -36,7 +37,7 @@ export function PercentageGuide() {
       </section>
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-slate-900">Which percentage calculation do you need?</h3>
-        <ul className="list-disc space-y-2 pl-6"><li><strong>Find a part:</strong> base × rate ÷ 100. This calculator performs this operation.</li><li><strong>Find what percentage one amount is of another:</strong> part ÷ whole × 100. For example, 30 out of 120 is 25%. The whole must be non-zero.</li><li><strong>Find percentage change:</strong> (new − original) ÷ original × 100. An original value of zero has no defined percentage change.</li><li><strong>Reverse a discount:</strong> sale price ÷ (1 − rate ÷ 100). A £80 price after a 20% discount came from £100. This reversal does not work for a 100% discount.</li></ul>
+        <ul className="list-disc space-y-2 pl-6"><li><strong>Find a part:</strong> base × rate ÷ 100. This calculator performs this operation.</li><li><strong>Find what percentage one amount is of another:</strong> part ÷ whole × 100. For example, 30 out of 120 is 25%. The whole must be non-zero.</li><li><strong>Find percentage change:</strong> (new − original) ÷ original × 100. An original value of zero has no defined percentage change.</li><li><strong>Reverse a discount:</strong> sale price ÷ (1 − rate ÷ 100). An £80 price after a 20% discount came from £100. This reversal does not work for a 100% discount.</li></ul>
         <p>These additional formulas are explained here for reference; the input form above calculates a percentage of a number.</p>
       </section>
       <section className="space-y-3">
