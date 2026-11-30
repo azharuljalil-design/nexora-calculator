@@ -62,7 +62,7 @@ export function ScientificCalculator({
   const engine = useCalculatorEngine(config);
   const expression = engine.values.expression ?? "";
   const inputConfig = config.inputs.find((i) => i.name === "expression") ?? null;
-  const inputError = engine.errors.expression;
+  const inputError = engine.errors.expression || engine.errors._form;
   const helperText = inputConfig
     ? resolveHelperText(inputConfig, engine.values)
     : null;

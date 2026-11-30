@@ -1,4 +1,5 @@
 "use client";
+import { PhaseOneCharts } from "./PhaseOneCharts";
 
 import type {
   CalculatorConfig,
@@ -7,6 +8,9 @@ import type {
 } from "@/types/calculatorTypes";
 import { useCalculatorEngine } from "./useCalculatorEngine";
 import { CalculatorResult } from "./CalculatorResult";
+import { PercentageBreakdown } from "./PercentageBreakdown";
+import { MoneyBreakdown } from "./MoneyBreakdown";
+import { PayAndSavingsCharts } from "./PayAndSavingsCharts";
 import { renderInputControl } from "@/components/calculators/CalculatorInputControl";
 import {
   isInputRequired,
@@ -26,7 +30,8 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
     hasSubmitted,
     handleChange,
     handleSubmit,
-    handleReset
+    handleReset,
+    lastCalculatedValues
   } = useCalculatorEngine(config);
 
   return (
@@ -42,6 +47,7 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
             handleSubmit();
           }}
         >
+          {errors._form ? <p role="alert" className="text-sm font-medium text-red-700">{errors._form}</p> : null}
           {config.inputs.filter((input) => isInputShown(input, values)).map((input) => {
             const value = values[input.name] ?? "";
             const error = errors[input.name];
@@ -106,11 +112,21 @@ export function CalculatorForm({ config }: CalculatorFormProps) {
         </form>
       </div>
 
+      <div className="space-y-4">
       <CalculatorResult
         config={config}
         result={result}
         hasSubmitted={hasSubmitted}
       />
+      {config.slug === "percentage-calculator" && result && lastCalculatedValues ? (
+        <PercentageBreakdown number={Number(lastCalculatedValues.number)} percentage={Number(lastCalculatedValues.percentage)} />
+      ) : null}
+      {(config.slug === "vat-calculator" || config.slug === "tip-calculator") && result && lastCalculatedValues ? (
+        <MoneyBreakdown slug={config.slug} values={lastCalculatedValues} />
+      ) : null}
+      {result && lastCalculatedValues ? <PhaseOneCharts slug={config.slug} values={lastCalculatedValues} result={result} /> : null}
+      {result && lastCalculatedValues ? <PayAndSavingsCharts slug={config.slug} values={lastCalculatedValues} /> : null}
+      </div>
     </div>
   );
 }

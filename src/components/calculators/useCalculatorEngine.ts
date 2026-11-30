@@ -23,7 +23,19 @@ export function useCalculatorEngine(config: CalculatorConfig) {
   const [lastCalculatedValues, setLastCalculatedValues] = useState<Record<string, number | string> | null>(null);
 
   function handleChange(name: string, value: string) {
-    setValues((prev) => ({ ...prev, [name]: value }));
+    setValues((prev) => {
+      const next = { ...prev, [name]: value };
+      if (config.slug === "unit-converter" && name === "category") {
+        for (const [field, position] of [["fromUnit", 0], ["toUnit", 1]] as const) {
+          const input = config.inputs.find((candidate) => candidate.name === field);
+          if (input?.type === "select") {
+            const options = typeof input.options === "function" ? input.options(next) : input.options;
+            next[field] = (options[position] ?? options[0])?.value ?? "";
+          }
+        }
+      }
+      return next;
+    });
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   }
 
@@ -47,9 +59,15 @@ export function useCalculatorEngine(config: CalculatorConfig) {
     }
 
     const parsedValues = parseValues(config, values);
-    const calculation = runCalculation(config, parsedValues);
-    setResult(calculation);
-    setLastCalculatedValues(parsedValues);
+    try {
+      const calculation = runCalculation(config, parsedValues);
+      setResult(calculation);
+      setLastCalculatedValues(parsedValues);
+    } catch (error) {
+      setErrors({ _form: error instanceof Error ? error.message : "Check your inputs and try again." });
+      setResult(null);
+      setLastCalculatedValues(null);
+    }
   }
 
   return {

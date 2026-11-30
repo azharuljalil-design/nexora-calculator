@@ -637,3 +637,31 @@ test("income tax form validates required pay and supported controls", () => {
   for (const key of ["region", "period", "taxYear"]) assert.ok(validateAll(validationConfig, { ...initial, income: "60000", [key]: "bad" })[key]);
   assert.equal(config.calculate({ ...initial, income: 60000 }).net, 45357.4);
 });
+
+test("UK VAT controls offer correct operations and zero-rate arithmetic", () => {
+  const config = loadCalculator("vat-calculator");
+  assert.equal(config.inputs.find((input) => input.name === "mode")?.label, "VAT operation");
+  const rate = config.inputs.find((input) => input.name === "vatRate");
+  assert.ok(rate && rate.type === "select" && Array.isArray(rate.options));
+  for (const value of ["0", "5", "20", "custom"]) {
+    assert.ok(rate.options.some((option) => option.value === value));
+  }
+  assert.deepEqual(config.calculate({ currency: "GBP", amount: 120, vatRate: "20", mode: "remove" }), {
+    netAmount: "£100.00", vatAmount: "£20.00", grossAmount: "£120.00"
+  });
+  assert.deepEqual(config.calculate({ currency: "GBP", amount: 100, vatRate: "0", mode: "add" }), {
+    netAmount: "£100.00", vatAmount: "£0.00", grossAmount: "£100.00"
+  });
+  assert.equal(config.calculate({ currency: "GBP", amount: 80, vatRate: "custom", customVatRate: 12.5, mode: "add" }).grossAmount, "£90.00");
+  assert.ok(validateAll(config as CalculatorConfig, { currency: "GBP", amount: "80", vatRate: "custom", customVatRate: "", mode: "add" }).customVatRate);
+});
+
+test("tip form rejects fractional guests and preserves valid decimal money inputs", () => {
+  const config = loadCalculator("tip-calculator");
+  const values = { currency: "GBP", billAmount: "120.50", tipPercentage: "12.5", numberOfPeople: "3" };
+  assert.deepEqual(validateAll(config as CalculatorConfig, values), {});
+  assert.ok(validateAll(config as CalculatorConfig, { ...values, numberOfPeople: "2.5" }).numberOfPeople);
+  assert.deepEqual(config.calculate({ currency: "GBP", billAmount: 120, tipPercentage: 12.5, numberOfPeople: 3 }), {
+    tipAmount: "£15.00", totalBill: "£135.00", amountPerPerson: "£45.00"
+  });
+});

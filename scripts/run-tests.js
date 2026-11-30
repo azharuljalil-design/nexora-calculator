@@ -5,12 +5,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const outDir = path.join(root, ".tmp-test");
 const tsconfigPath = path.join(outDir, "tsconfig.tests.json");
-const tscBin = path.join(
-  root,
-  "node_modules",
-  ".bin",
-  process.platform === "win32" ? "tsc.cmd" : "tsc"
-);
+const tscScript = require.resolve("typescript/bin/tsc");
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -29,10 +24,13 @@ fs.writeFileSync(
       },
       files: [
         path.join(root, "tests/financialMath.test.ts"),
+        path.join(root, "tests/phaseOne.test.ts"),
         path.join(root, "tests/retirement.test.ts"),
         path.join(root, "tests/loanAmortization.test.ts"),
         path.join(root, "tests/investment.test.ts"),
         path.join(root, "tests/incomeTax.test.ts"),
+        path.join(root, "tests/everydayMoney.test.ts"),
+        path.join(root, "tests/payAndSavings.test.ts"),
         path.join(root, "src/lib/financialMath.ts"),
         path.join(root, "src/lib/amortization.ts"),
         path.join(root, "src/calculators/calculatorRegistry.ts"),
@@ -47,10 +45,10 @@ fs.writeFileSync(
   )
 );
 
-execFileSync(tscBin, ["-p", tsconfigPath], { cwd: root, stdio: "inherit" });
+execFileSync(process.execPath, [tscScript, "-p", tsconfigPath], { cwd: root, stdio: "inherit" });
 
 execFileSync(
   process.execPath,
-  ["--test", path.join(outDir, "tests", "financialMath.test.js"), path.join(outDir, "tests", "retirement.test.js"), path.join(outDir, "tests", "loanAmortization.test.js"), path.join(outDir, "tests", "investment.test.js"), path.join(outDir, "tests", "incomeTax.test.js")],
+  ["--test", path.join(outDir, "tests", "phaseOne.test.js"), path.join(outDir, "tests", "financialMath.test.js"), path.join(outDir, "tests", "retirement.test.js"), path.join(outDir, "tests", "loanAmortization.test.js"), path.join(outDir, "tests", "investment.test.js"), path.join(outDir, "tests", "incomeTax.test.js"), path.join(outDir, "tests", "everydayMoney.test.js"), path.join(outDir, "tests", "payAndSavings.test.js")],
   { cwd: root, stdio: "inherit" }
 );
