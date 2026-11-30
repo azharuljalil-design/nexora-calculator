@@ -2,7 +2,14 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { calendarAge, calendarDate, shiftCalendar, isoDate, fractionResult, datasetStats, durationMinutes, energyEstimate, circumferenceFat } from "../src/lib/phaseOneMath";
 import { evaluateExpression } from "../src/lib/mathExpression";
-import { findCalculatorBySlug } from "../src/calculators/calculatorRegistry";
+import type { CalculatorConfig } from "../src/types/calculatorTypes";
+import * as path from "node:path";
+function findCalculatorBySlug(slug: string): CalculatorConfig | undefined {
+ const resolver = require("node:module");
+ const original = resolver._resolveFilename;
+ resolver._resolveFilename = function(request: string, ...args: unknown[]) { return original.call(this,request.startsWith("@/") ? path.join(__dirname,"..",request.replace("@/","src/")) : request,...args); };
+ try { return require("../src/calculators/calculatorRegistry").findCalculatorBySlug(slug); } finally { resolver._resolveFilename=original; }
+}
 import { validateAll, getInitialValues, parseValues } from "../src/lib/calculatorEngine/calculatorEngine";
 import { phaseOneGuides } from "../src/calculators/phaseOneGuides";
 

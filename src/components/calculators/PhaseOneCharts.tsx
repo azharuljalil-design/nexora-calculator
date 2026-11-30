@@ -4,14 +4,14 @@ import { calculateCompoundInterestSummary } from "@/lib/financialMath";
 import { formatCurrency } from "@/lib/format";
 import type { CurrencyCode } from "@/lib/conversions";
 
-export function PhaseOneCharts({ slug, values: v, result }: { slug: string; values: Record<string,string>; result: Record<string,unknown> }) {
+export function PhaseOneCharts({ slug, values: v, result }: { slug: string; values: Record<string,string | number>; result: Record<string,unknown> }) {
   let heading = "", description = "", rows: { label: string; value: number; display: string }[] = [], maximum = 0;
   if (["bmr-calculator", "tdee-calculator", "calorie-calculator"].includes(slug)) {
     const estimate = energyEstimate(v);
     heading = "Activity assumption comparison"; description = "Estimated daily energy in kcal/day across activity scenarios. These are not prescribed calorie intakes.";
     rows = Object.entries(estimate.factors).map(([label,factor]) => ({ label: label.replace("veryActive", "Very active"), value: estimate.bmr * factor, display: `${Math.round(estimate.bmr * factor).toLocaleString("en-GB")} kcal/day` }));
   } else if (slug === "standard-deviation-calculator") {
-    const nums = numericDataset(v.listOfNumbers), low = Math.min(...nums), high = Math.max(...nums);
+    const nums = numericDataset(String(v.listOfNumbers)), low = Math.min(...nums), high = Math.max(...nums);
     heading = "Observation frequency"; description = "Counts in ten equal-width bins, or one bin when all observations are equal. Every entered observation is counted exactly once.";
     const bins = Array(high === low ? 1 : 10).fill(0), width = (high - low) / bins.length;
     nums.forEach(n => bins[high === low ? 0 : Math.min(9, Math.floor((n-low)/width))]++);
@@ -20,7 +20,7 @@ export function PhaseOneCharts({ slug, values: v, result }: { slug: string; valu
     heading = "GPA on the selected four-point scale"; description = "A 0–4 grade-point scale, not a percentage mark or UK degree classification."; maximum = 4;
     const value = Number(result.gpa); rows = [{ label: "Credit-weighted GPA", value, display: `${value} / 4` }];
   } else if (slug === "fraction-calculator") {
-    const value = fractionResult(v.fraction1,v.fraction2,v.operator).decimalEquivalent;
+    const value = fractionResult(String(v.fraction1),String(v.fraction2),String(v.operator)).decimalEquivalent;
     if (value < 0 || value > 1) return null;
     heading = "Share of one whole"; description = "The exact fraction is shown in the result. This bar illustrates its rounded decimal share of a single whole."; maximum = 1;
     rows = [{ label: String(result.simplifiedFraction), value, display: `${value} of 1 whole` }];
@@ -31,7 +31,7 @@ export function PhaseOneCharts({ slug, values: v, result }: { slug: string; valu
     rows = [{ label: "Completed work", value: +v.currentGrade * +v.completedWeight/100, display: `${(+v.currentGrade * +v.completedWeight/100).toFixed(2)} points` }, { label: "Required final contribution", value: required * +v.finalExamWeight/100, display: `${(required * +v.finalExamWeight/100).toFixed(2)} points` }];
   } else if (["salary-calculator", "sales-tax-calculator"].includes(slug)) {
     const salary = slug === "salary-calculator", amount = Number(salary ? v.grossSalary : v.amount), tax = amount * Number(salary ? v.taxRate : v.taxRate)/100;
-    const currency = (salary ? ({ UK: "GBP", USA: "USD", EU: "EUR" } as Record<string,string>)[v.country] || "GBP" : v.currency || "USD") as CurrencyCode;
+    const currency = (salary ? ({ UK: "GBP", USA: "USD", EU: "EUR" } as Record<string,string>)[String(v.country)] || "GBP" : v.currency || "USD") as CurrencyCode;
     heading = salary ? "Manual deduction breakdown" : "Price and sales tax"; description = salary ? "Your entered deduction rate splits gross pay into deductions and remaining pay. This is not UK payroll tax." : "Pre-tax price and manually entered US sales tax, using one currency.";
     rows = (salary ? [{label:"Remaining pay",value:amount-tax},{label:"Entered deductions",value:tax}] : [{label:"Pre-tax price",value:amount},{label:"Sales tax",value:tax}]).map(row => ({...row,display:formatCurrency(row.value,currency)})); maximum = salary ? amount : amount+tax;
   } else if (slug === "compound-interest-calculator") {
