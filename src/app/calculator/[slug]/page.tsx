@@ -4,15 +4,14 @@ import { findCalculatorBySlug } from "@/calculators/calculatorRegistry";
 import { createPageMetadata } from "@/lib/seo";
 
 type CalculatorPageProps = {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 };
 
-export function generateMetadata({
+export async function generateMetadata({
   params
-}: CalculatorPageProps): Metadata {
-  const calculator = findCalculatorBySlug(params.slug);
+}: CalculatorPageProps) {
+  const { slug } = await params;
+  const calculator = findCalculatorBySlug(slug);
 
   if (!calculator) {
     return createPageMetadata({ title: "Calculator not found" });
@@ -25,10 +24,11 @@ export function generateMetadata({
   });
 }
 
-export default function CalculatorPage({
+export default async function CalculatorPage({
   params
 }: CalculatorPageProps) {
-  const calculator = findCalculatorBySlug(params.slug);
+  const { slug } = await params;
+  const calculator = findCalculatorBySlug(slug);
 
   if (!calculator) {
     notFound();

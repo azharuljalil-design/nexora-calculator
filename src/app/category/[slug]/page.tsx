@@ -8,13 +8,12 @@ import { routes } from "@/lib/routes";
 import { getCalculatorCardsByCategoryId } from "@/lib/calculatorCatalog";
 
 type CategoryPageProps = {
-  params: {
-    slug: CalculatorCategoryId;
-  };
+  params: Promise<{ slug: CalculatorCategoryId }>;
 };
 
-export function generateMetadata({ params }: CategoryPageProps): Metadata {
-  const category = calculatorCategories.find((c) => c.id === params.slug);
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const category = calculatorCategories.find((c) => c.id === slug);
 
   if (!category) {
     return createPageMetadata({ title: "Category not found" });
@@ -27,8 +26,9 @@ export function generateMetadata({ params }: CategoryPageProps): Metadata {
   });
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const category = calculatorCategories.find((c) => c.id === params.slug);
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { slug } = await params;
+  const category = calculatorCategories.find((c) => c.id === slug);
 
   if (!category) {
     return (

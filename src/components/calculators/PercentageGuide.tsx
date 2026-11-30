@@ -22,7 +22,7 @@ export function PercentageGuide() {
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-slate-900">Percentage terminology with examples</h3>
         <p className="text-sm md:hidden">Scroll the table sideways to read the examples.</p>
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" role="region" aria-label="Terminology and examples" tabIndex={0}>
           <table className="w-full min-w-[36rem] text-left text-sm leading-6">
             <caption className="sr-only">Terms used in percentage calculations</caption>
             <thead className="bg-slate-100 text-slate-900"><tr><th scope="col" className="p-4">Term</th><th scope="col" className="p-4">Meaning</th><th scope="col" className="p-4">Example</th></tr></thead>

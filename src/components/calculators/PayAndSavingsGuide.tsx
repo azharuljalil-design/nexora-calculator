@@ -34,7 +34,7 @@ export function PayAndSavingsGuide({ slug }: { slug: string }) {
       </section>
       <section className="space-y-3"><h3 className="text-lg font-semibold text-slate-900">Key terms with examples</h3>
         <p className="text-sm md:hidden">Scroll the table sideways to read the examples.</p>
-        <div className="overflow-x-auto rounded-xl border border-slate-200"><table className="w-full min-w-[36rem] text-left text-sm leading-6">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" role="region" aria-label="Terminology and examples" tabIndex={0}><table className="w-full min-w-[36rem] text-left text-sm leading-6">
           <caption className="sr-only">{savings ? "Savings" : "Pay conversion"} terminology and examples</caption>
           <thead className="bg-slate-100 text-slate-900"><tr><th scope="col" className="p-4">Term</th><th scope="col" className="p-4">Meaning</th><th scope="col" className="p-4">Example</th></tr></thead>
           <tbody>{terms.map(([term, meaning, example]) => <tr key={term} className="border-t border-slate-200"><th scope="row" className="p-4 font-semibold text-slate-900">{term}</th><td className="p-4">{meaning}</td><td className="p-4">{example}</td></tr>)}</tbody>

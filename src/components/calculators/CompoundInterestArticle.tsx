@@ -41,11 +41,6 @@ export function CompoundInterestArticle() {
   return (
     <article className="min-w-0 space-y-8 text-base leading-7 text-slate-700" aria-label="UK compound interest guide">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: compoundInterestFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.url}/` },
-        { "@type": "ListItem", position: 2, name: "Financial Calculators", item: `${siteConfig.url}/category/financial` },
-        { "@type": "ListItem", position: 3, name: "Compound Interest Calculator", item: `${siteConfig.url}/calculators/compound-interest-calculator` }
-      ] }} />
       <nav aria-label="Compound interest guide contents" className="rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <p className="mb-3 font-semibold text-slate-900">In this guide</p>
         <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">{compoundInterestSections.map(section => <li key={section.id}><a href={`#${section.id}`} className="text-primary underline underline-offset-4">{section.title}</a></li>)}</ul>

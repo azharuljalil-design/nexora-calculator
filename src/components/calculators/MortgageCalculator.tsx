@@ -27,13 +27,13 @@ export function MortgageCalculator({ config }: { config: CalculatorConfig }) {
                 <div key={input.name} className="grid gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center">
                   <label htmlFor={`${config.slug}-${input.name}`} className="flex items-center justify-between text-sm font-medium text-slate-700">
                     <span>{input.label}</span>
-                    {isInputRequired(input, engine.values) ? <span className="text-[11px] font-normal text-slate-400">Required</span> : null}
+                    {isInputRequired(input, engine.values) ? <span className="text-[11px] font-normal text-slate-600">Required</span> : null}
                   </label>
                   <div>{renderInputControl({
                     input: { ...input, name: `${config.slug}-${input.name}`, required: isInputRequired(input, engine.values) },
                     value, values: engine.values, onChange: (next) => engine.handleChange(input.name, next), error,
                     helperId: showHelper ? helperId : undefined, errorId: error ? errorId : undefined
-                  })}{showHelper ? <p id={helperId} className="mt-1 text-[11px] leading-4 text-slate-500">{helperText}</p> : null}{error ? <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">{error}</p> : null}</div>
+                  })}{showHelper ? <p id={helperId} className="mt-1 text-[11px] leading-4 text-slate-700">{helperText}</p> : null}{error ? <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">{error}</p> : null}</div>
                 </div>
               );
             })}
@@ -52,14 +52,14 @@ export function MortgageCalculator({ config }: { config: CalculatorConfig }) {
 
 function MortgageOverview({ result, hasSubmitted }: { result: any; hasSubmitted: boolean }) {
   const data = result?.mortgageScenarios;
-  if (!data) return <section className="rounded-lg border border-slate-200 bg-white p-5"><h2 className="-m-5 mb-4 rounded-t-lg bg-secondary px-5 py-3 text-lg font-semibold text-white">Your monthly repayment</h2><p className="text-sm text-slate-600">{hasSubmitted ? "Please correct the highlighted inputs and calculate again." : "Your repayment estimate and mortgage summary will appear here."}</p></section>;
+  if (!data) return <section className="rounded-lg border border-slate-200 bg-white p-5"><h2 className="-m-5 mb-4 rounded-t-lg bg-primary px-5 py-3 text-lg font-semibold text-white">Your monthly repayment</h2><p className="text-sm text-slate-600">{hasSubmitted ? "Please correct the highlighted inputs and calculate again." : "Your repayment estimate and mortgage summary will appear here."}</p></section>;
   const a = data.assumptions, c = data.comparison;
   const capital = a.mortgageAmount, total = c.originalTotalRepayments;
   const capitalShare = total > 0 ? capital / total * 100 : 0;
   const fmt = (n: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: data.currency, maximumFractionDigits: 2 }).format(n);
   const rows = [["Property price", fmt(a.propertyPrice)], ["Deposit", `${fmt(a.depositAmount)} (${a.depositPercentage.toFixed(2)}%)`], ["Mortgage amount", fmt(a.mortgageAmount)], ["Loan-to-value (LTV)", `${a.ltv.toFixed(2)}%`], ["Total mortgage repayments", fmt(c.originalTotalRepayments)], ["Total interest", fmt(c.originalTotalInterest)], ["Estimated payoff date", c.originalPayoffDate]];
   return <section className="overflow-hidden rounded-lg border border-slate-300 bg-white" role="status" aria-live="polite">
-    <h2 className="bg-secondary px-5 py-3 text-lg font-semibold text-white">Your monthly repayment</h2>
+    <h2 className="bg-primary px-5 py-3 text-lg font-semibold text-white">Your monthly repayment</h2>
     <p className="border-b border-slate-200 px-5 py-5 text-center text-4xl font-bold tabular-nums text-primary">{fmt(c.regularPayment)}</p>
     <div className="grid gap-5 p-5 sm:grid-cols-[minmax(0,1fr)_10rem]">
       <dl className="divide-y divide-slate-100 text-sm">{rows.map(([label,value]) => <div key={label} className="flex justify-between gap-4 py-2"><dt className="text-slate-600">{label}</dt><dd className="text-right font-semibold tabular-nums text-slate-900">{value}</dd></div>)}</dl>
