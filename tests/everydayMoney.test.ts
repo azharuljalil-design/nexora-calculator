@@ -1,3 +1,4 @@
+import { phaseThreeDefinitions } from "../src/calculators/phaseThreeCalculators";
 import { phaseTwoAdditional, phaseTwoCalculators } from "../src/calculators/phaseTwoCalculators";
 import { parseValues, validateAll } from "../src/lib/calculatorEngine/calculatorEngine";
 import { strict as assert } from "node:assert";
@@ -108,4 +109,19 @@ test("new calculation models handle ties, no real roots, absolute zero and exact
   assert.equal(calculate("temperature-converter")({ amount: -459.67, from: "f", to: "k" }).result, "0 K");
   const temperature = phaseTwoCalculators.find(config => config.slug === "temperature-converter")!;
   assert.ok(validateAll(temperature, { amount: "-1", from: "k", to: "f" }).amount);
+});
+
+test("Phase 3 calculators reproduce their guides and reject inconsistent inputs", () => {
+  for (const { config, example } of phaseThreeDefinitions) {
+    assert.deepEqual(validateAll(config, example.values), {}, config.slug);
+    assert.equal(config.calculate(parseValues(config, example.values)).result, example.expected);
+  }
+
+  const [salary, gas, ev] = phaseThreeDefinitions;
+  assert.ok(validateAll(salary.config, { ...salary.example.values, partTimeHours: "38" }).partTimeHours);
+  assert.ok(validateAll(gas.config, { ...gas.example.values, current: "999" }).current);
+  assert.ok(validateAll(ev.config, { ...ev.example.values, targetCharge: "19" }).targetCharge);
+  assert.equal(gas.config.calculate({ unit: "imperial", previous: 20, current: 21, calorificValue: 39.5 }).result, "31.75 kWh");
+  assert.equal(gas.config.calculate({ unit: "cubicFeet", previous: 2000, current: 2100, calorificValue: 39.5 }).result, "31.75 kWh");
+  assert.equal(ev.config.calculate({ capacity: 60, startCharge: 80, targetCharge: 80, efficiency: 90, unitRate: 30 }).result, "£0.00");
 });
