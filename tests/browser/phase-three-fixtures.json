@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "pro-rata-salary-calculator",
+    "values": {"fullTimeSalary":"32500","fullTimeHours":"37.5","partTimeHours":"22.5"},
+    "expected": {"result":"£19,500.00","monthly":"£1,625.00"},
+    "chart": "Full-time and part-time gross pay"
+  },
+  {
+    "slug": "gas-meter-to-kwh-calculator",
+    "values": {"unit":"metric","previous":"1000","current":"1010","calorificValue":"39.5"},
+    "expected": {"result":"112.21 kWh"}
+  },
+  {
+    "slug": "ev-charging-cost-calculator",
+    "values": {"capacity":"60","startCharge":"20","targetCharge":"80","efficiency":"90","unitRate":"30"},
+    "expected": {"result":"£12.00"}
+  }
+]

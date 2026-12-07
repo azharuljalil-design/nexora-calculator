@@ -1,4 +1,5 @@
 "use client";
+import { annualProRataSalary } from "@/calculators/phaseThreeCalculators";
 import { energyEstimate, numericDataset, fractionResult } from "@/lib/phaseOneMath";
 import { calculateCompoundInterestSummary } from "@/lib/financialMath";
 import { formatCurrency } from "@/lib/format";
@@ -37,6 +38,13 @@ export function PhaseOneCharts({ slug, values: v, result }: { slug: string; valu
     const currency = (salary ? ({ UK: "GBP", USA: "USD", EU: "EUR" } as Record<string,string>)[String(v.country)] || "GBP" : v.currency || "USD") as CurrencyCode;
     heading = salary ? "Manual deduction breakdown" : "Price and sales tax"; description = salary ? "Your entered deduction rate splits gross pay into deductions and remaining pay. This is not UK payroll tax." : "Pre-tax price and manually entered US sales tax, using one currency.";
     rows = (salary ? [{label:"Remaining pay",value:amount-tax},{label:"Entered deductions",value:tax}] : [{label:"Pre-tax price",value:amount},{label:"Sales tax",value:tax}]).map(row => ({...row,display:formatCurrency(row.value,currency)})); maximum = salary ? amount : amount+tax;
+  } else if (slug === "pro-rata-salary-calculator") {
+    heading = "Full-time and part-time gross pay";
+    description = "Both bars compare annual pay before deductions, in pounds.";
+    rows = [
+      { label: "Full-time annual pay", value: Number(v.fullTimeSalary) },
+      { label: "Part-time annual pay", value: annualProRataSalary(v) }
+    ].map(row => ({ ...row, display: formatCurrency(row.value, "GBP") }));
   } else if (slug === "compound-interest-calculator") {
     const years = +v.years, count = Math.min(20, Math.max(1, Math.ceil(years))), currency = (v.currency || "GBP") as CurrencyCode;
     heading = "Projected balance over time"; description = "Projected balances at equally spaced annual or multi-year checkpoints. Values use the same compounding and monthly contribution convention as the submitted result.";

@@ -1,3 +1,4 @@
+import { phaseThreeGuides } from "./phaseThreeCalculators";
 import { phaseTwoGuides } from "./phaseTwoCalculators";
 import { phaseOneGuides } from "./phaseOneGuides";
 import { findCalculatorBySlug } from "./calculatorRegistry";
@@ -1946,7 +1947,8 @@ const energyMetadata: Record<string, Pick<CalculatorContent, "metaTitle" | "meta
 };
 
 // Keep metadata, visible FAQs and FAQ structured data aligned with the audited behaviour.
-for (const [slug, guide] of Object.entries({ ...phaseOneGuides, ...phaseTwoGuides })) {
+const newCalculatorGuides = { ...phaseTwoGuides, ...phaseThreeGuides };
+for (const [slug, guide] of Object.entries({ ...phaseOneGuides, ...newCalculatorGuides })) {
   const calculator = findCalculatorBySlug(slug);
   if (!calculator) continue;
 
@@ -1954,7 +1956,7 @@ for (const [slug, guide] of Object.entries({ ...phaseOneGuides, ...phaseTwoGuide
     ...calculatorContentBySlug[slug],
     howToUse: calculatorContentBySlug[slug]?.howToUse ?? [],
     slug,
-    metaTitle: energyMetadata[slug]?.metaTitle ?? (phaseTwoGuides[slug]
+    metaTitle: energyMetadata[slug]?.metaTitle ?? (newCalculatorGuides[slug]
       ? calculator.name
       : `${calculator.name} | Formula & Worked Example`),
     metaDescription: energyMetadata[slug]?.metaDescription ?? calculator.description.slice(0, 160),
