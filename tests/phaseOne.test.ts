@@ -12,6 +12,7 @@ function findCalculatorBySlug(slug: string): CalculatorConfig | undefined {
 }
 import { validateAll, getInitialValues, parseValues } from "../src/lib/calculatorEngine/calculatorEngine";
 import { phaseOneGuides } from "../src/calculators/phaseOneGuides";
+import { phaseThreeDefinitions } from "../src/calculators/phaseThreeCalculators";
 
 test("calendar arithmetic clamps month ends and preserves elapsed-day counts", () => {
   assert.equal(isoDate(shiftCalendar(calendarDate("2026-01-31"),1,"months")),"2026-02-28");
@@ -63,4 +64,14 @@ test("registry validation enforces adult age, total grading weights and dynamic 
   const v={...getInitialValues(bmi),age:"30",unitSystem:"uk",heightFeet:"5",heightInches:"7",weightStone:"11",weightExtraLbs:"0"};
   assert.deepEqual(validateAll(bmi,v),{});
   assert.equal(bmi.calculate(parseValues(bmi,v)).bmi,24.1);
+});
+
+test("each Phase 3 tool resolves through the public registry with valid related tools", () => {
+  for (const { config } of phaseThreeDefinitions) {
+    assert.equal(findCalculatorBySlug(config.slug), config, config.slug);
+    for (const relatedSlug of config.relatedSlugs ?? []) {
+      assert.notEqual(relatedSlug, config.slug);
+      assert.ok(findCalculatorBySlug(relatedSlug), config.slug + " links to " + relatedSlug);
+    }
+  }
 });
