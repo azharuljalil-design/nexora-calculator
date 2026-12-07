@@ -1,4 +1,5 @@
-import { phaseThreeDefinitions } from "../src/calculators/phaseThreeCalculators";
+import { readFileSync } from "node:fs";
+import { phaseThreeAdditional, phaseThreeDefinitions } from "../src/calculators/phaseThreeCalculators";
 import { phaseTwoAdditional, phaseTwoCalculators } from "../src/calculators/phaseTwoCalculators";
 import { parseValues, validateAll } from "../src/lib/calculatorEngine/calculatorEngine";
 import { strict as assert } from "node:assert";
@@ -112,9 +113,16 @@ test("new calculation models handle ties, no real roots, absolute zero and exact
 });
 
 test("Phase 3 calculators reproduce their guides and reject inconsistent inputs", () => {
-  for (const { config, example } of phaseThreeDefinitions) {
+  assert.equal(phaseThreeAdditional.length, 47);
+  assert.equal(new Set(phaseThreeDefinitions.map(({ config }) => config.slug)).size, 50);
+  const sitemap = readFileSync("public/sitemap.xml", "utf8");
+  for (const { config, example, guide } of phaseThreeDefinitions) {
     assert.deepEqual(validateAll(config, example.values), {}, config.slug);
-    assert.equal(config.calculate(parseValues(config, example.values)).result, example.expected);
+    assert.equal(config.calculate(parseValues(config, example.values)).result, example.expected, config.slug);
+    assert.ok(guide.background && guide.method && guide.limits && guide.terms.length >= 3 && guide.sources.length, config.slug);
+    assert.ok(sitemap.includes("<loc>https://nexoracalculator.com/calculators/" + config.slug + "</loc>"), config.slug);
+    const input = config.inputs.find(item => item.required)!;
+    assert.ok(validateAll(config, { ...example.values, [input.name]: "" })[input.name], config.slug);
   }
 
   const [salary, gas, ev] = phaseThreeDefinitions;
@@ -124,4 +132,33 @@ test("Phase 3 calculators reproduce their guides and reject inconsistent inputs"
   assert.equal(gas.config.calculate({ unit: "imperial", previous: 20, current: 21, calorificValue: 39.5 }).result, "31.75 kWh");
   assert.equal(gas.config.calculate({ unit: "cubicFeet", previous: 2000, current: 2100, calorificValue: 39.5 }).result, "31.75 kWh");
   assert.equal(ev.config.calculate({ capacity: 60, startCharge: 80, targetCharge: 80, efficiency: 90, unitRate: 30 }).result, "£0.00");
+});
+
+test("Phase 3 property taxes handle first-buyer caps, surcharges and bracket boundaries", () => {
+  const calculate = (slug: string, values: Record<string, string | number>) =>
+    phaseThreeAdditional.find(({ config }) => config.slug === slug)!.config.calculate(values).result;
+
+  assert.equal(calculate("scottish-lbtt-calculator", { price: 175000, buyer: "first" }), "£0.00");
+  assert.equal(calculate("scottish-lbtt-calculator", { price: 200000, buyer: "additional" }), "£17,100.00");
+  assert.equal(calculate("scottish-lbtt-calculator", { price: 40000, buyer: "additional" }), "£3,200.00");
+  assert.equal(calculate("stamp-duty-calculator", { price: 500000, buyer: "first", residence: "no" }), "£10,000.00");
+  assert.equal(calculate("stamp-duty-calculator", { price: 500001, buyer: "first", residence: "no" }), "£15,000.00");
+  assert.equal(calculate("stamp-duty-calculator", { price: 250000, buyer: "additional", residence: "yes" }), "£20,000.00");
+  assert.equal(calculate("welsh-land-transaction-tax-calculator", { price: 225000, rate: "main" }), "£0.00");
+  assert.equal(calculate("welsh-land-transaction-tax-calculator", { price: 250000, rate: "higher" }), "£14,950.00");
+});
+
+test("Phase 3 calculators handle PAYE thresholds, week-year boundaries and invalid dates", () => {
+  const calculator = (slug: string) => phaseThreeAdditional.find(({config}) => config.slug === slug)!.config;
+  const loan = calculator("student-loan-repayment-calculator");
+  assert.equal(loan.calculate({ income: 33795, plan: "plan4", postgraduate: "no" }).result, "£0.00");
+  assert.equal(loan.calculate({ income: 35000, plan: "plan5", postgraduate: "yes" }).result, "£1,740.00");
+  const days = calculator("working-days-calculator");
+  assert.ok(validateAll(days, { start: "2026-02-30", end: "2026-03-03" }).start);
+  assert.ok(validateAll(days, { start: "2026-12-13", end: "2026-12-10" }).end);
+  assert.equal(days.calculate({ start: "2026-12-12", end: "2026-12-13" }).result, "0 weekdays");
+  const week = calculator("iso-week-number-calculator");
+  assert.equal(week.calculate({ date: "2025-12-29" }).result, "2026-W01");
+  const reverse = calculator("reverse-percentage-calculator");
+  assert.ok(validateAll(reverse, { final: "0", direction: "decrease", rate: "100" }).rate);
 });
