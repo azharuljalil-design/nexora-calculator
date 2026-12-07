@@ -1,5 +1,5 @@
 "use client";
-import { annualProRataSalary } from "@/calculators/phaseThreeCalculators";
+import { annualProRataSalary, phaseThreeChart } from "@/calculators/phaseThreeCalculators";
 import { energyEstimate, numericDataset, fractionResult } from "@/lib/phaseOneMath";
 import { calculateCompoundInterestSummary } from "@/lib/financialMath";
 import { formatCurrency } from "@/lib/format";
@@ -49,7 +49,11 @@ export function PhaseOneCharts({ slug, values: v, result }: { slug: string; valu
     const years = +v.years, count = Math.min(20, Math.max(1, Math.ceil(years))), currency = (v.currency || "GBP") as CurrencyCode;
     heading = "Projected balance over time"; description = "Projected balances at equally spaced annual or multi-year checkpoints. Values use the same compounding and monthly contribution convention as the submitted result.";
     rows = Array.from({length:count+1},(_,i) => { const year = years*i/count; const summary = calculateCompoundInterestSummary({initialInvestment:+v.initialInvestment,monthlyContribution:+v.monthlyContribution,annualInterestRate:+v.annualInterestRate,years:year,compoundsPerYear:+v.compoundsPerYear}); const value = summary?.finalBalance ?? 0; return {label:`Year ${Number(year.toFixed(2))}`,value,display:formatCurrency(value,currency)}; });
-  } else return null;
+  } else {
+    const chart = phaseThreeChart(slug, v);
+    if (!chart) return null;
+    ({ heading, description, rows } = chart);
+  }
   if (!rows.length || rows.some(r => !Number.isFinite(r.value))) return null;
   maximum = Math.max(maximum, ...rows.map(row => row.value), 1);
   return <section aria-label={heading} className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-semibold text-slate-900">{heading}</h3><p className="text-xs leading-6 text-slate-600">{description}</p><div role="img" aria-label={`${heading}. ${description} ${rows.map(r=>`${r.label}: ${r.display}`).join("; ")}`} className="space-y-3">{rows.map((row,i)=><div key={`${row.label}-${i}`}><div className="mb-1 flex flex-wrap justify-between gap-2 text-xs"><span>{row.label}</span><span className="font-semibold">{row.display}</span></div><div aria-hidden="true" className="h-3 overflow-hidden rounded bg-slate-100"><div className="h-full rounded bg-blue-600" style={{width:`${Math.max(0,row.value/maximum*100)}%`}} /></div></div>)}</div></section>;

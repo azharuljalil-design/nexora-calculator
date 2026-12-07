@@ -1,3 +1,9 @@
+import { phaseThreeHome } from "./phaseThreeHome";
+import { phaseThreeMoney } from "./phaseThreeMoney";
+import { phaseThreeStatutory } from "./phaseThreeStatutory";
+import { phaseThreeTechnical } from "./phaseThreeTechnical";
+import { phaseThreeWork } from "./phaseThreeWork";
+import type { CalculatorChart } from "./phaseThreeDefinition";
 import { formatCurrency } from "../lib/format";
 import { definition, numberInput, positive, type Values } from "./phaseTwoDefinition";
 
@@ -117,6 +123,13 @@ const evCharging = definition(
   ["electricity-cost-calculator", "fuel-cost-calculator", "energy-converter"]
 );
 
-export const phaseThreeDefinitions = [proRataSalary, gasMeter, evCharging];
+export const phaseThreeAdditional = [
+  ...phaseThreeStatutory, ...phaseThreeMoney, ...phaseThreeHome, ...phaseThreeWork, ...phaseThreeTechnical
+];
+export const phaseThreeDefinitions = [proRataSalary, gasMeter, evCharging, ...phaseThreeAdditional];
+
+export function phaseThreeChart(slug: string, values: Values): CalculatorChart | undefined {
+  return phaseThreeAdditional.find(({ config }) => config.slug === slug)?.chart?.(values);
+}
 export const phaseThreeCalculators = phaseThreeDefinitions.map(({ config }) => config);
 export const phaseThreeGuides = Object.fromEntries(phaseThreeDefinitions.map(({ config, guide }) => [config.slug, guide]));
