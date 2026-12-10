@@ -108,3 +108,13 @@ test("Phase 4 rejects mismatched energy and shift inputs and handles no fuel bre
   assert.equal(fuel.calculate({ extraDieselPurchasePrice: 800, petrolCost: 10, dieselCost: 12 }).result,
     "No break-even distance at the entered running costs.");
 });
+
+test("Phase 4 whole quantities handle decimal inputs at exact count boundaries", () => {
+  const hedge = findCalculatorBySlug("hedge-plant-quantity-calculator")!;
+  const seasonTicket = findCalculatorBySlug("commute-season-ticket-break-even-calculator")!;
+  assert.equal(hedge.calculate({ hedgeLength: 2.3, spacing: 10, numberOfRows: 1 }).result, "24 plants");
+  assert.equal(hedge.calculate({ hedgeLength: 2.299, spacing: 10, numberOfRows: 1 }).result, "23 plants");
+  assert.equal(seasonTicket.calculate({ seasonTicketPrice: 2.1, individualReturnFare: 0.3 }).result, "7 trips");
+  assert.equal(seasonTicket.calculate({ seasonTicketPrice: 2.11, individualReturnFare: 0.3 }).result, "8 trips");
+  assert.equal(seasonTicket.calculate({ seasonTicketPrice: 0.01, individualReturnFare: 1e9 }).result, "1 trips");
+});

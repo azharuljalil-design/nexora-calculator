@@ -24,6 +24,18 @@ const energyContext = {
   source: ["Energy Saving Trust – Home energy advice","https://energysavingtrust.org.uk/energy-at-home/"] as Reference
 };
 
+// A decimal input can put an exact positive count just to either side of an integer.
+function snapWholeCount(value: number) {
+  const nearest = Math.round(value);
+  return nearest > 0 && Math.abs(value - nearest) <= 4 * Number.EPSILON * nearest
+    ? nearest
+    : value;
+}
+
+function roundUpCount(value: number) {
+  return Math.ceil(snapWholeCount(value));
+}
+
 function field(key: string, label: string, sample: number, min = 0, max = 1e9, whole = false) {
   return { input: numberInput(key, label, min, max, whole ? 1 : undefined), sample };
 }
@@ -114,7 +126,7 @@ export const phaseFourDefinitions = [
       field("seasonTicketPrice", "Season ticket price (£)", 240),
       field("individualReturnFare", "Individual return fare (£)", 12, 0.000001, 1e9),
     ],
-    (seasonTicketPrice, individualReturnFare) => Math.ceil(seasonTicketPrice / individualReturnFare),
+    (seasonTicketPrice, individualReturnFare) => roundUpCount(seasonTicketPrice / individualReturnFare),
     "Divide the season ticket price by the individual return fare and round up to a whole trip.",
     "Use fares for the same route, time restrictions and travel period.",
     "20 trips", "monthly-budget-calculator"
@@ -154,7 +166,7 @@ export const phaseFourDefinitions = [
       field("petrolCost", "Petrol cost (p/mile)", 18),
       field("dieselCost", "Diesel cost (p/mile)", 14),
     ],
-    (extraDieselPurchasePrice, petrolCost, dieselCost) => petrolCost > dieselCost ? Math.ceil(100 * extraDieselPurchasePrice / (petrolCost - dieselCost)) : extraDieselPurchasePrice === 0 ? 0 : null,
+    (extraDieselPurchasePrice, petrolCost, dieselCost) => petrolCost > dieselCost ? roundUpCount(100 * extraDieselPurchasePrice / (petrolCost - dieselCost)) : extraDieselPurchasePrice === 0 ? 0 : null,
     "Divide the extra upfront price in pence by the saving per mile and round up.",
     "Costs per mile stay constant. If diesel has an upfront premium and does not save per mile, there is no break-even distance.",
     "20000 miles", "monthly-budget-calculator"
@@ -181,7 +193,7 @@ export const phaseFourDefinitions = [
       field("slabWidth", "Slab width (mm)", 400, 0.000001, 1e9),
       field("extraMaterial", "Extra material (%)", 10),
     ],
-    (pavingArea, slabLength, slabWidth, extraMaterial) => Math.ceil(pavingArea * (100 + extraMaterial) * 1e4 / (slabLength * slabWidth)),
+    (pavingArea, slabLength, slabWidth, extraMaterial) => roundUpCount(pavingArea * (100 + extraMaterial) * 1e4 / (slabLength * slabWidth)),
     "Divide the paving area including extra material by the area of one slab and round up.",
     "Dry layout and joint widths can change this area estimate.",
     "55 slabs", "area-converter"
@@ -195,7 +207,7 @@ export const phaseFourDefinitions = [
       field("blockWidth", "Block width (mm)", 100, 0.000001, 1e9),
       field("extraMaterial", "Extra material (%)", 5),
     ],
-    (pavedArea, blockLength, blockWidth, extraMaterial) => Math.ceil(pavedArea * (100 + extraMaterial) * 1e4 / (blockLength * blockWidth)),
+    (pavedArea, blockLength, blockWidth, extraMaterial) => roundUpCount(pavedArea * (100 + extraMaterial) * 1e4 / (blockLength * blockWidth)),
     "Divide the area including extra material by the face area of one block and round up.",
     "Use effective laid dimensions if the supplier includes joints in its coverage.",
     "1050 blocks", "area-converter"
@@ -208,7 +220,7 @@ export const phaseFourDefinitions = [
       field("areaPerRoll", "Area per roll (m²)", 1, 0.000001, 1e9),
       field("extraForCuts", "Extra for cuts (%)", 5),
     ],
-    (lawnArea, areaPerRoll, extraForCuts) => Math.ceil(lawnArea * (100 + extraForCuts) / (100 * areaPerRoll)),
+    (lawnArea, areaPerRoll, extraForCuts) => roundUpCount(lawnArea * (100 + extraForCuts) / (100 * areaPerRoll)),
     "Increase lawn area for cuts, divide by the area per roll and round up.",
     "Curves, narrow strips and roll size can increase offcuts.",
     "32 rolls", "area-converter", ["RHS – Laying turf","https://www.rhs.org.uk/lawns/lawns-from-turf"]
@@ -233,7 +245,7 @@ export const phaseFourDefinitions = [
       field("spacing", "Spacing (cm)", 60, 0.000001, 1e9),
       field("numberOfRows", "Number of rows", 2, 1, 1000000, true),
     ],
-    (hedgeLength, spacing, numberOfRows) => (Math.floor(hedgeLength * 100 / spacing) + 1) * numberOfRows,
+    (hedgeLength, spacing, numberOfRows) => (Math.floor(snapWholeCount(hedgeLength * 100 / spacing)) + 1) * numberOfRows,
     "Count the first plant and each full spacing interval, then multiply by the number of rows.",
     "Starts each row with a plant at its beginning. Staggered rows and end setbacks need their own layout.",
     "42 plants", "area-converter"
@@ -287,7 +299,7 @@ export const phaseFourDefinitions = [
       field("sheetWidth", "Sheet width (mm)", 1200, 0.000001, 1e9),
       field("extraMaterial", "Extra material (%)", 10),
     ],
-    (surfaceArea, sheetLength, sheetWidth, extraMaterial) => Math.ceil(surfaceArea * (100 + extraMaterial) * 1e4 / (sheetLength * sheetWidth)),
+    (surfaceArea, sheetLength, sheetWidth, extraMaterial) => roundUpCount(surfaceArea * (100 + extraMaterial) * 1e4 / (sheetLength * sheetWidth)),
     "Add a cutting allowance to the surface area, divide by sheet area and round up.",
     "Sheet layout, joint positions and opening sizes can affect how many whole sheets you need.",
     "10 sheets", "area-converter"
@@ -325,7 +337,7 @@ export const phaseFourDefinitions = [
       field("compostDepth", "Compost depth (cm)", 4),
       field("bagCapacity", "Bag capacity (L)", 50, 0.000001, 1e9),
     ],
-    (area, compostDepth, bagCapacity) => Math.ceil(area * compostDepth * 10 / bagCapacity),
+    (area, compostDepth, bagCapacity) => roundUpCount(area * compostDepth * 10 / bagCapacity),
     "Convert the area and layer depth to litres, divide by the bag capacity and round up.",
     "The estimate assumes even depth and the full stated capacity of each bag.",
     "8 bags", "area-converter"
