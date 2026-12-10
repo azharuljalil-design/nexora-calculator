@@ -1,0 +1,530 @@
+[
+  {
+    "slug": "council-tax-instalment-calculator",
+    "values": {
+      "amountOutstanding": "1200",
+      "equalInstalments": "10"
+    },
+    "expected": {
+      "result": "£120.00"
+    }
+  },
+  {
+    "slug": "annual-insurance-cost-calculator",
+    "values": {
+      "upfrontPayment": "50",
+      "instalment": "30",
+      "remainingInstalments": "11"
+    },
+    "expected": {
+      "result": "£380.00"
+    }
+  },
+  {
+    "slug": "car-running-cost-calculator",
+    "values": {
+      "insuranceAndVehicleTax": "750",
+      "maintenanceAndMot": "450",
+      "fuelOrCharging": "1000",
+      "parkingAndTolls": "300"
+    },
+    "expected": {
+      "result": "£2,500.00"
+    }
+  },
+  {
+    "slug": "car-depreciation-per-mile-calculator",
+    "values": {
+      "purchasePrice": "10000",
+      "resaleValue": "7000",
+      "milesDriven": "15000"
+    },
+    "expected": {
+      "result": "20 p/mile"
+    }
+  },
+  {
+    "slug": "commute-season-ticket-break-even-calculator",
+    "values": {
+      "seasonTicketPrice": "240",
+      "individualReturnFare": "12"
+    },
+    "expected": {
+      "result": "20 trips"
+    }
+  },
+  {
+    "slug": "subscription-annual-cost-calculator",
+    "values": {
+      "weeklySubscriptions": "5",
+      "monthlySubscriptions": "15",
+      "annualSubscriptions": "20"
+    },
+    "expected": {
+      "result": "£460.00"
+    }
+  },
+  {
+    "slug": "childcare-out-of-pocket-cost-calculator",
+    "values": {
+      "billableHoursPerWeek": "20",
+      "hourlyRate": "7",
+      "weeksChargedPerYear": "48",
+      "annualCostContributions": "1200"
+    },
+    "expected": {
+      "result": "£460.00"
+    }
+  },
+  {
+    "slug": "petrol-versus-diesel-break-even-calculator",
+    "values": {
+      "extraDieselPurchasePrice": "800",
+      "petrolCost": "18",
+      "dieselCost": "14"
+    },
+    "expected": {
+      "result": "20000 miles"
+    }
+  },
+  {
+    "slug": "regular-saver-interest-estimate-calculator",
+    "values": {
+      "monthlyDeposit": "200",
+      "annualRate": "6",
+      "numberOfDeposits": "12"
+    },
+    "expected": {
+      "result": "£78.00"
+    }
+  },
+  {
+    "slug": "paving-slab-quantity-calculator",
+    "values": {
+      "pavingArea": "12",
+      "slabLength": "600",
+      "slabWidth": "400",
+      "extraMaterial": "10"
+    },
+    "expected": {
+      "result": "55 slabs"
+    }
+  },
+  {
+    "slug": "block-paving-quantity-calculator",
+    "values": {
+      "pavedArea": "20",
+      "blockLength": "200",
+      "blockWidth": "100",
+      "extraMaterial": "5"
+    },
+    "expected": {
+      "result": "1050 blocks"
+    }
+  },
+  {
+    "slug": "turf-roll-quantity-calculator",
+    "values": {
+      "lawnArea": "30",
+      "areaPerRoll": "1",
+      "extraForCuts": "5"
+    },
+    "expected": {
+      "result": "32 rolls"
+    }
+  },
+  {
+    "slug": "lawn-grass-seed-calculator",
+    "values": {
+      "lawnArea": "80",
+      "seedRate": "35"
+    },
+    "expected": {
+      "result": "2.8 kg"
+    }
+  },
+  {
+    "slug": "hedge-plant-quantity-calculator",
+    "values": {
+      "hedgeLength": "12",
+      "spacing": "60",
+      "numberOfRows": "2"
+    },
+    "expected": {
+      "result": "42 plants"
+    }
+  },
+  {
+    "slug": "raised-bed-fill-calculator",
+    "values": {
+      "internalLength": "2",
+      "internalWidth": "1",
+      "fillDepth": "30"
+    },
+    "expected": {
+      "result": "600 litres"
+    }
+  },
+  {
+    "slug": "loft-insulation-top-up-calculator",
+    "values": {
+      "loftFloorArea": "50",
+      "existingDepth": "100",
+      "targetDepth": "270"
+    },
+    "expected": {
+      "result": "8.5 m³"
+    }
+  },
+  {
+    "slug": "skirting-board-length-calculator",
+    "values": {
+      "roomLength": "5",
+      "roomWidth": "4",
+      "totalDoorOpeningWidth": "1",
+      "extraMaterial": "10"
+    },
+    "expected": {
+      "result": "18.7 m"
+    }
+  },
+  {
+    "slug": "plasterboard-sheet-quantity-calculator",
+    "values": {
+      "surfaceArea": "24",
+      "sheetLength": "2400",
+      "sheetWidth": "1200",
+      "extraMaterial": "10"
+    },
+    "expected": {
+      "result": "10 sheets"
+    }
+  },
+  {
+    "slug": "gutter-fall-calculator",
+    "values": {
+      "gutterRun": "8",
+      "chosenFall": "3"
+    },
+    "expected": {
+      "result": "24 mm"
+    }
+  },
+  {
+    "slug": "garden-watering-time-calculator",
+    "values": {
+      "area": "40",
+      "targetWateringDepth": "5",
+      "deliveredFlow": "10"
+    },
+    "expected": {
+      "result": "20 min"
+    }
+  },
+  {
+    "slug": "compost-bag-quantity-calculator",
+    "values": {
+      "area": "10",
+      "compostDepth": "4",
+      "bagCapacity": "50"
+    },
+    "expected": {
+      "result": "8 bags"
+    }
+  },
+  {
+    "slug": "led-lighting-savings-calculator",
+    "values": {
+      "oldLampPower": "50",
+      "newLampPower": "8",
+      "lamps": "6",
+      "hoursUsedPerYear": "1000",
+      "tariff": "25"
+    },
+    "expected": {
+      "result": "£63.00"
+    }
+  },
+  {
+    "slug": "dehumidifier-running-cost-calculator",
+    "values": {
+      "activePower": "250",
+      "runningHours": "8",
+      "tariff": "28"
+    },
+    "expected": {
+      "result": "£0.56"
+    }
+  },
+  {
+    "slug": "tumble-dryer-cost-per-load-calculator",
+    "values": {
+      "measuredEnergyPerCycle": "2.5",
+      "tariff": "28"
+    },
+    "expected": {
+      "result": "£0.70"
+    }
+  },
+  {
+    "slug": "heat-pump-electricity-use-calculator",
+    "values": {
+      "heatDelivered": "12000",
+      "seasonalPerformanceFactor": "3"
+    },
+    "expected": {
+      "result": "4000 kWh"
+    }
+  },
+  {
+    "slug": "boiler-fuel-demand-calculator",
+    "values": {
+      "usefulHeatDelivered": "8500",
+      "efficiency": "85"
+    },
+    "expected": {
+      "result": "10000 kWh"
+    }
+  },
+  {
+    "slug": "wall-heat-loss-calculator",
+    "values": {
+      "wallArea": "20",
+      "uValue": "0.3",
+      "temperatureDifference": "15"
+    },
+    "expected": {
+      "result": "90 W"
+    }
+  },
+  {
+    "slug": "solar-export-earnings-calculator",
+    "values": {
+      "meteredExport": "900",
+      "exportRate": "15"
+    },
+    "expected": {
+      "result": "£135.00"
+    }
+  },
+  {
+    "slug": "solar-self-consumption-calculator",
+    "values": {
+      "generatedEnergy": "3000",
+      "exportedEnergy": "1800"
+    },
+    "expected": {
+      "result": "40%"
+    }
+  },
+  {
+    "slug": "home-battery-usable-capacity-calculator",
+    "values": {
+      "nominalStorage": "10",
+      "usableShare": "90",
+      "dischargeEfficiency": "95"
+    },
+    "expected": {
+      "result": "8.55 kWh"
+    }
+  },
+  {
+    "slug": "off-peak-electricity-savings-calculator",
+    "values": {
+      "shiftedEnergy": "60",
+      "peakRate": "32",
+      "offPeakRate": "12"
+    },
+    "expected": {
+      "result": "£12.00"
+    }
+  },
+  {
+    "slug": "standing-charge-cost-calculator",
+    "values": {
+      "dailyStandingCharge": "52",
+      "daysBilled": "30"
+    },
+    "expected": {
+      "result": "£15.60"
+    }
+  },
+  {
+    "slug": "water-butt-refill-calculator",
+    "values": {
+      "roofCatchmentArea": "12",
+      "rain": "10",
+      "collectionEfficiency": "80",
+      "freeCapacity": "100"
+    },
+    "expected": {
+      "result": "96 litres"
+    }
+  },
+  {
+    "slug": "weekly-travel-hours-calculator",
+    "values": {
+      "averageMinutesEachWay": "35",
+      "travelDaysPerWeek": "4"
+    },
+    "expected": {
+      "result": "4.6667 hours"
+    }
+  },
+  {
+    "slug": "weekly-to-monthly-cost-calculator",
+    "values": {
+      "weeklyCost": "120"
+    },
+    "expected": {
+      "result": "£520.00"
+    }
+  },
+  {
+    "slug": "fortnightly-pay-to-monthly-calculator",
+    "values": {
+      "payPerFortnight": "1100"
+    },
+    "expected": {
+      "result": "£2,383.33"
+    }
+  },
+  {
+    "slug": "shift-break-deduction-calculator",
+    "values": {
+      "elapsedShiftMinutes": "480",
+      "unpaidMinutes": "30"
+    },
+    "expected": {
+      "result": "7.5 hours"
+    }
+  },
+  {
+    "slug": "annual-commuting-distance-calculator",
+    "values": {
+      "oneWayDistance": "12",
+      "officeDaysPerWeek": "3",
+      "workingWeeksPerYear": "46"
+    },
+    "expected": {
+      "result": "3312 miles"
+    }
+  },
+  {
+    "slug": "average-journey-speed-calculator",
+    "values": {
+      "distance": "55",
+      "elapsedTime": "75"
+    },
+    "expected": {
+      "result": "44 mph"
+    }
+  },
+  {
+    "slug": "journey-delay-calculator",
+    "values": {
+      "plannedJourneyTime": "45",
+      "actualJourneyTime": "56"
+    },
+    "expected": {
+      "result": "11 min"
+    }
+  },
+  {
+    "slug": "ferry-travel-cost-calculator",
+    "values": {
+      "outboundFare": "55",
+      "returnFare": "60",
+      "vehicleAndPassengerSupplements": "25",
+      "otherBookingCharges": "10"
+    },
+    "expected": {
+      "result": "£150.00"
+    }
+  },
+  {
+    "slug": "car-hire-total-cost-calculator",
+    "values": {
+      "dailyHirePrice": "35",
+      "rentalDays": "5",
+      "oneOffCharges": "50",
+      "dailyExtras": "10"
+    },
+    "expected": {
+      "result": "£275.00"
+    }
+  },
+  {
+    "slug": "uk-fluid-ounces-to-millilitres-calculator",
+    "values": {
+      "ukFluidOunces": "8"
+    },
+    "expected": {
+      "result": "227.3045 mL"
+    }
+  },
+  {
+    "slug": "uk-gallons-to-litres-calculator",
+    "values": {
+      "ukGallons": "5"
+    },
+    "expected": {
+      "result": "22.7305 L"
+    }
+  },
+  {
+    "slug": "square-metres-to-square-feet-calculator",
+    "values": {
+      "area": "20"
+    },
+    "expected": {
+      "result": "215.2782 ft²"
+    }
+  },
+  {
+    "slug": "hectares-to-acres-calculator",
+    "values": {
+      "landArea": "2"
+    },
+    "expected": {
+      "result": "4.9421 acres"
+    }
+  },
+  {
+    "slug": "bar-to-psi-calculator",
+    "values": {
+      "pressure": "2.2"
+    },
+    "expected": {
+      "result": "31.9083 psi"
+    }
+  },
+  {
+    "slug": "stone-and-pounds-to-kilograms-calculator",
+    "values": {
+      "wholeStone": "11",
+      "remainingPounds": "7"
+    },
+    "expected": {
+      "result": "73.0284 kg"
+    }
+  },
+  {
+    "slug": "litres-per-minute-to-cubic-metres-per-hour-calculator",
+    "values": {
+      "flow": "25"
+    },
+    "expected": {
+      "result": "1.5 m³/h"
+    }
+  },
+  {
+    "slug": "kilowatt-hours-to-megajoules-calculator",
+    "values": {
+      "energy": "15"
+    },
+    "expected": {
+      "result": "54 MJ"
+    }
+  }
+]

@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const fixtures = [...require("./phase-one-fixtures.json"), ...require("./phase-two-fixtures.json"), ...require("./phase-three-fixtures.json")];
+const fixtures = [...require("./phase-one-fixtures.json"), ...require("./phase-two-fixtures.json"), ...require("./phase-three-fixtures.json"), ...require("./phase-four-fixtures.json")];
 
 module.exports = function phaseOneChecks({ origin, output }) {
   return Object.fromEntries(fixtures.map(fixture => [fixture.slug, async (page, size) => {
