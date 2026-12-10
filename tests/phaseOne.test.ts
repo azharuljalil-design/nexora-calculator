@@ -59,7 +59,7 @@ test("adult energy and tape models reject unusable inputs", () => {
 });
 
 test("scientific calculations reject undefined intermediate values", () => {
-  for (const expression of ["1/(1/0)", "sqrt(-1)^0", "(1e308*10)^0", "tan(pi/2)", "tan(-3*pi/2)"]) {
+  for (const expression of ["1/(1/0)", "sqrt(-1)^0", "(1e308*10)^0", "tan(pi/2)", "tan(-3*pi/2)", "tan(11*pi/2)"]) {
     assert.throws(() => evaluateExpression(expression), expression);
   }
   assert.ok(Math.abs(evaluateExpression("tan(pi/4)") - 1) < 1e-12);

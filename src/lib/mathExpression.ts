@@ -27,8 +27,12 @@ export function evaluateExpression(expression: string): number {
     if (!fn || !take("(")) throw new Error("Use a supported function followed by parentheses, for example sin(pi/2).");
     const value = sum();
     if (!take(")")) throw new Error("Mismatched parentheses.");
-    if (token.text === "tan" && Math.abs(value % Math.PI) === Math.PI / 2) {
-      throw new Error("Tangent is undefined at odd multiples of π/2.");
+    if (token.text === "tan") {
+      const halfTurn = Math.PI / 2;
+      const nearest = Math.round(value / halfTurn);
+      if (Number.isSafeInteger(nearest) && nearest % 2 !== 0 && value === nearest * halfTurn) {
+        throw new Error("Tangent is undefined at odd multiples of π/2.");
+      }
     }
     return finite(fn(value));
   }
