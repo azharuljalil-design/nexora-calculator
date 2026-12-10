@@ -1,3 +1,4 @@
+import { phaseFourGuides } from "./phaseFourCalculators";
 import { phaseThreeGuides } from "./phaseThreeCalculators";
 import { phaseTwoGuides } from "./phaseTwoCalculators";
 import { phaseOneGuides } from "./phaseOneGuides";
@@ -1947,7 +1948,7 @@ const energyMetadata: Record<string, Pick<CalculatorContent, "metaTitle" | "meta
 };
 
 // Keep metadata, visible FAQs and FAQ structured data aligned with the audited behaviour.
-const newCalculatorGuides = { ...phaseTwoGuides, ...phaseThreeGuides };
+const newCalculatorGuides = { ...phaseTwoGuides, ...phaseThreeGuides, ...phaseFourGuides };
 for (const [slug, guide] of Object.entries({ ...phaseOneGuides, ...newCalculatorGuides })) {
   const calculator = findCalculatorBySlug(slug);
   if (!calculator) continue;

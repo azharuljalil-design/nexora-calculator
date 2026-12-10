@@ -12,6 +12,8 @@ function findCalculatorBySlug(slug: string): CalculatorConfig | undefined {
 }
 import { validateAll, getInitialValues, parseValues } from "../src/lib/calculatorEngine/calculatorEngine";
 import { phaseOneGuides } from "../src/calculators/phaseOneGuides";
+import { readFileSync } from "node:fs";
+import { phaseFourDefinitions } from "../src/calculators/phaseFourCalculators";
 import { phaseThreeDefinitions } from "../src/calculators/phaseThreeCalculators";
 
 test("calendar arithmetic clamps month ends and preserves elapsed-day counts", () => {
@@ -74,4 +76,35 @@ test("each Phase 3 tool resolves through the public registry with valid related 
       assert.ok(findCalculatorBySlug(relatedSlug), config.slug + " links to " + relatedSlug);
     }
   }
+});
+
+test("all 50 Phase 4 calculators are registered, indexed and match their worked examples", () => {
+  const sitemap = readFileSync(path.join(__dirname, "../../public/sitemap.xml"), "utf8");
+  const routes = [...sitemap.matchAll(/<loc>https:\/\/nexoracalculator\.com\/calculators\/([^<]+)<\/loc>/g)]
+    .map(match => match[1]);
+  assert.equal(routes.length, 184);
+  assert.equal(new Set(routes).size, routes.length);
+  assert.equal(phaseFourDefinitions.length, 50);
+  assert.equal(new Set(phaseFourDefinitions.map(({ config }) => config.slug)).size, 50);
+  for (const { config, guide, example } of phaseFourDefinitions) {
+    assert.equal(findCalculatorBySlug(config.slug), config, config.slug);
+    assert.ok(routes.includes(config.slug), config.slug);
+    assert.ok(guide.method && guide.limits && guide.sources.length, config.slug);
+    assert.deepEqual(validateAll(config, example.values), {}, config.slug);
+    assert.equal(config.calculate(parseValues(config, example.values)).result, example.expected, config.slug);
+    for (const relatedSlug of config.relatedSlugs ?? []) {
+      assert.notEqual(relatedSlug, config.slug);
+      assert.ok(findCalculatorBySlug(relatedSlug), relatedSlug);
+    }
+  }
+});
+
+test("Phase 4 rejects mismatched energy and shift inputs and handles no fuel break-even", () => {
+  const solar = findCalculatorBySlug("solar-self-consumption-calculator")!;
+  const shift = findCalculatorBySlug("shift-break-deduction-calculator")!;
+  const fuel = findCalculatorBySlug("petrol-versus-diesel-break-even-calculator")!;
+  assert.ok(validateAll(solar, { generatedEnergy: "100", exportedEnergy: "101" }).exportedEnergy);
+  assert.ok(validateAll(shift, { elapsedShiftMinutes: "30", unpaidMinutes: "31" }).unpaidMinutes);
+  assert.equal(fuel.calculate({ extraDieselPurchasePrice: 800, petrolCost: 10, dieselCost: 12 }).result,
+    "No break-even distance at the entered running costs.");
 });
