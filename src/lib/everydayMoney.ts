@@ -12,11 +12,18 @@ function validateAmountAndRate(amount: number, rate: number) {
 export function calculateVatSummary(amount: number, ratePercent: number, mode: "add" | "remove") {
   validateAmountAndRate(amount, ratePercent);
   if (mode !== "add" && mode !== "remove") throw new RangeError("Choose Add VAT or Remove VAT.");
-  const rate = ratePercent / 100;
-  const netAmount = mode === "remove" ? amount / (1 + rate) : amount;
-  const grossAmount = mode === "remove" ? amount : amount * (1 + rate);
-  const vatAmount = grossAmount - netAmount;
-  return { netAmount, vatAmount, grossAmount };
+  const amountPence = BigInt(Math.round(amount * 100));
+  const rateBasisPoints = BigInt(Math.round(ratePercent * 100));
+  const divisor = mode === "remove" ? 10_000n + rateBasisPoints : 10_000n;
+  const numerator = amountPence * rateBasisPoints;
+  // Round the VAT once, with exact half-penny ties rounded up.
+  const vatPence = (2n * numerator + divisor) / (2n * divisor);
+  const netPence = mode === "remove" ? amountPence - vatPence : amountPence;
+  return {
+    netAmount: Number(netPence) / 100,
+    vatAmount: Number(vatPence) / 100,
+    grossAmount: Number(netPence + vatPence) / 100
+  };
 }
 
 export function calculateTipSummary(bill: number, tipPercent: number, people: number) {

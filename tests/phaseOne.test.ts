@@ -38,6 +38,15 @@ test("statistics distinguish sample/population and never discard bad observation
   assert.throws(()=>datasetStats("1","sample"));
   assert.equal(datasetStats("1","population").standardDeviation,0);
 });
+
+test("standard deviation preserves small differences between large observations", () => {
+  const list = "10000000000000000,10000000000000002,10000000000000004";
+  assert.deepEqual(datasetStats(list, "population"), {
+    mean: 10000000000000002, variance: 2.666667, standardDeviation: 1.632993
+  });
+  assert.equal(datasetStats(list, "sample").variance, 4);
+  assert.equal(datasetStats("10000000000000000,1,-10000000000000000", "population").mean, 0.333333);
+});
 test("scientific precedence handles signed powers and invalid real domains", () => {
   for (const [expression, expected] of [["2^-2",.25],["-2^2",-4],["(-2)^2",4],["2^3^2",512],["2*-3",-6],["sin(pi/2)",1],["log(100)",2],["1e3+2",1002]] as const) assert.equal(evaluateExpression(expression),expected);
   for (const expression of ["1/0","sqrt(-1)","2(3)","1..2","sin 2","("]) assert.throws(()=>evaluateExpression(expression));
@@ -47,6 +56,14 @@ test("adult energy and tape models reject unusable inputs", () => {
   assert.throws(()=>energyEstimate({age:12,sex:"male",heightCm:180,weightKg:80}));
   assert.equal(circumferenceFat({sex:"male",heightCm:180,waistCm:90,neckCm:40}),18.4);
   assert.throws(()=>circumferenceFat({sex:"male",heightCm:180,waistCm:30,neckCm:40}));
+});
+
+test("scientific calculations reject undefined intermediate values", () => {
+  for (const expression of ["1/(1/0)", "sqrt(-1)^0", "(1e308*10)^0", "tan(pi/2)", "tan(-3*pi/2)", "tan(11*pi/2)"]) {
+    assert.throws(() => evaluateExpression(expression), expression);
+  }
+  assert.ok(Math.abs(evaluateExpression("tan(pi/4)") - 1) < 1e-12);
+  assert.ok(Number.isFinite(evaluateExpression("tan(pi/2-0.000001)")));
 });
 test("all 28 guides include methods, examples, limitations and source links", () => {
   assert.equal(Object.keys(phaseOneGuides).length,28);
@@ -118,3 +135,4 @@ test("Phase 4 whole quantities handle decimal inputs at exact count boundaries",
   assert.equal(seasonTicket.calculate({ seasonTicketPrice: 2.11, individualReturnFare: 0.3 }).result, "8 trips");
   assert.equal(seasonTicket.calculate({ seasonTicketPrice: 0.01, individualReturnFare: 1e9 }).result, "1 trips");
 });
+

@@ -63,7 +63,8 @@ export function calculateCompoundGrowth(args: {
     return principal;
   }
 
-  const growth = principal * Math.pow(1 + annualInterestRate / 100 / compoundsPerYear, compoundsPerYear * years);
+  const periodRate = annualInterestRate / 100 / compoundsPerYear;
+  const growth = principal * Math.exp(compoundsPerYear * years * Math.log1p(periodRate));
   return Number.isFinite(growth) ? growth : null;
 }
 
@@ -114,11 +115,8 @@ export function calculateCompoundInterestSummary(args: {
     if (monthlyRate === 0) {
       contributionsFutureValue = monthlyContribution * totalMonths;
     } else {
-      const factor = Math.pow(1 + monthlyRate, totalMonths);
-      contributionsFutureValue =
-        Number.isFinite(factor) && Number.isFinite(monthlyRate)
-          ? monthlyContribution * ((factor - 1) / monthlyRate)
-          : Number.POSITIVE_INFINITY;
+      const growth = Math.expm1(totalMonths * Math.log1p(monthlyRate));
+      contributionsFutureValue = monthlyContribution * (growth / monthlyRate);
     }
   }
 

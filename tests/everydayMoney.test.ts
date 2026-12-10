@@ -40,6 +40,18 @@ test("VAT accepts maximum supported amount and rejects invalid numeric inputs", 
   }
 });
 
+test("VAT fixes rounding at half-penny boundaries and reconciles the displayed amounts", () => {
+  assert.deepEqual(calculateVatSummary(0.09, 20, "remove"), {
+    netAmount: 0.07, vatAmount: 0.02, grossAmount: 0.09
+  });
+  assert.deepEqual(calculateVatSummary(0.03, 100, "remove"), {
+    netAmount: 0.01, vatAmount: 0.02, grossAmount: 0.03
+  });
+  assert.deepEqual(calculateVatSummary(0.025 + 0.025, 10, "add"), {
+    netAmount: 0.05, vatAmount: 0.01, grossAmount: 0.06
+  });
+});
+
 test("tip and equal split preserve the full value until display rounding", () => {
   const result = calculateTipSummary(120, 12.5, 3);
   close(result.tipAmount, 15);
@@ -162,3 +174,4 @@ test("Phase 3 calculators handle PAYE thresholds, week-year boundaries and inval
   const reverse = calculator("reverse-percentage-calculator");
   assert.ok(validateAll(reverse, { final: "0", direction: "decrease", rate: "100" }).rate);
 });
+
