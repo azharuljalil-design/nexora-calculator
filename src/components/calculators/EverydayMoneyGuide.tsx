@@ -50,7 +50,7 @@ export function EverydayMoneyGuide({ slug }: { slug: string }) {
       </section>
       <section className="space-y-3">
         <h3 className="text-lg font-semibold text-slate-900">Assumptions and limits</h3>
-        <p>{vat ? "The calculation applies a single selected VAT rate to the whole entered amount. Mixed-rate invoices need separate calculations for each category. It is a price breakdown, not a VAT return, registration check or input-tax recovery assessment. Invoice rounding can also differ from rounding a single overall total." : "The calculation uses the bill and tip percentage you enter and a whole number of people. It does not decide whether any existing service charge is compulsory, calculate tax on staff tips or allocate a tronc. Rounded shares may leave a small balance to settle."}</p>
+        <p>{vat ? "The calculator applies one VAT rate to the entered price. It rounds VAT to the nearest penny, rounding half pennies up, then adds or subtracts the rounded VAT so the amounts agree. Mixed-rate invoices and line-by-line rounding can produce different totals." : "The calculation uses the bill and tip percentage you enter and a whole number of people. It does not decide whether any existing service charge is compulsory, calculate tax on staff tips or allocate a tronc. Rounded shares may leave a small balance to settle."}</p>
         <p>Amounts are displayed to two decimal places. Select Calculate after editing the inputs to update the result and chart.</p>
       </section>
       <section className="space-y-3">

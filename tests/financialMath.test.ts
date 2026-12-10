@@ -558,6 +558,20 @@ test("calculateCompoundGrowth handles annual compounding", () => {
   assert.equal(Number(balance?.toFixed(2)), 1628.89);
 });
 
+test("compound interest preserves monthly deposits at very small positive rates", () => {
+  const result = calculateCompoundInterestSummary({
+    initialInvestment: 1000,
+    monthlyContribution: 100,
+    annualInterestRate: 1e-14,
+    years: 1,
+    compoundsPerYear: 12
+  });
+  assert.ok(result);
+  assert.equal(result.totalContributions, 2200);
+  assert.ok(Math.abs(result.finalBalance - 2200) < 1e-10);
+  assert.ok(result.totalInterestEarned >= 0);
+});
+
 test("calculateCompoundGrowth preserves principal at zero rate", () => {
   assert.equal(
     calculateCompoundGrowth({

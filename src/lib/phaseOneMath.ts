@@ -82,8 +82,19 @@ export function datasetStats(raw: string, mode: string) {
   const nums = numericDataset(raw);
   if (mode !== "sample" && mode !== "population") throw new Error("Choose sample or population.");
   if (mode === "sample" && nums.length < 2) throw new Error("Sample standard deviation needs at least two numbers.");
-  let mean = 0, m2 = 0;
-  nums.forEach((n, i) => { const delta = n - mean; mean += delta / (i + 1); m2 += delta * (n - mean); });
+  const origin = nums[0];
+  let sum = 0, correction = 0, centredMean = 0, m2 = 0;
+  nums.forEach((n, i) => {
+    const nextSum = sum + n;
+    correction += Math.abs(sum) >= Math.abs(n) ? (sum - nextSum) + n : (n - nextSum) + sum;
+    sum = nextSum;
+    // Preserve small differences between observations with a large common offset.
+    const centred = n - origin;
+    const delta = centred - centredMean;
+    centredMean += delta / (i + 1);
+    m2 += delta * (centred - centredMean);
+  });
+  const mean = (sum + correction) / nums.length;
   const variance = Math.max(0, m2 / (nums.length - (mode === "sample" ? 1 : 0)));
   return { mean: Number(mean.toFixed(6)), variance: Number(variance.toFixed(6)), standardDeviation: Number(Math.sqrt(variance).toFixed(6)) };
 }

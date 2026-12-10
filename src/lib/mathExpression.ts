@@ -12,25 +12,31 @@ export function evaluateExpression(expression: string): number {
   }
   let cursor = 0;
   const take = (symbol: string) => tokens[cursor]?.text === symbol ? (cursor++, true) : false;
+  function finite(value: number): number {
+    if (!Number.isFinite(value)) throw new Error("The expression has no finite real result. Check division by zero and function domains.");
+    return value;
+  }
   function atom(): number {
     if (take("(")) { const value = sum(); if (!take(")")) throw new Error("Mismatched parentheses."); return value; }
     const token = tokens[cursor++];
     if (!token) throw new Error("Incomplete expression.");
-    if (token.kind === "number") return Number(token.text);
+    if (token.kind === "number") return finite(Number(token.text));
     if (token.text === "pi") return Math.PI;
     const functions: Record<string, (x: number) => number> = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, log: Math.log10, ln: Math.log };
     const fn = functions[token.text];
     if (!fn || !take("(")) throw new Error("Use a supported function followed by parentheses, for example sin(pi/2).");
     const value = sum();
     if (!take(")")) throw new Error("Mismatched parentheses.");
-    return fn(value);
+    if (token.text === "tan" && Math.abs(value % Math.PI) === Math.PI / 2) {
+      throw new Error("Tangent is undefined at odd multiples of π/2.");
+    }
+    return finite(fn(value));
   }
-  function power(): number { const base = atom(); return take("^") ? base ** unary() : base; }
+  function power(): number { const base = atom(); return take("^") ? finite(base ** unary()) : base; }
   function unary(): number { return take("+") ? unary() : take("-") ? -unary() : power(); }
-  function product(): number { let value = unary(); while (cursor < tokens.length) { if (take("*")) value *= unary(); else if (take("/")) value /= unary(); else break; } return value; }
-  function sum(): number { let value = product(); while (cursor < tokens.length) { if (take("+")) value += product(); else if (take("-")) value -= product(); else break; } return value; }
+  function product(): number { let value = unary(); while (cursor < tokens.length) { if (take("*")) value = finite(value * unary()); else if (take("/")) value = finite(value / unary()); else break; } return value; }
+  function sum(): number { let value = product(); while (cursor < tokens.length) { if (take("+")) value = finite(value + product()); else if (take("-")) value = finite(value - product()); else break; } return value; }
   const result = sum();
   if (cursor !== tokens.length) throw new Error("Use explicit multiplication, for example 2*pi.");
-  if (!Number.isFinite(result)) throw new Error("The expression has no finite real result. Check division by zero and function domains.");
   return result;
 }
