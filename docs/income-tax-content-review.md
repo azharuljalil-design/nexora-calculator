@@ -21,7 +21,7 @@ The article now links to the authoritative sources used for these checks. The gu
 - Section 12 explicitly distinguishes actual payslip deductions from this calculator's Income Tax and employee NI estimate. Retained the existing £60,000 worked example.
 - Section 13 now describes the actual annual/monthly/weekly controls, Calculate, recalculation and Reset; no unsupported controls were added.
 - Clarified the normal online Self Assessment deadline for 2026/27 as 31 January 2028. This is an editorial date clarification, not a verified official-source claim.
-- Replaced the supplied “Last reviewed” claim with the supplied-content date and a pending-verification statement to avoid implying an official-source review occurred.
+- Replaced the supplied “Last reviewed” claim with a clearly dated official-source review statement.
 - Official references are retained for checking; shared generic article sections are replaced only for this calculator to avoid duplicate FAQs, article text and schema.
 
 ## Preserved behaviour
