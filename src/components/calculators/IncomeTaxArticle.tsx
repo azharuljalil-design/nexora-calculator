@@ -26,9 +26,9 @@ export function IncomeTaxArticle() {
   return (
     <article className="min-w-0 space-y-8 text-base leading-7 text-slate-700" aria-label="UK Income Tax guide for 2026/27">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: incomeTaxFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-        <p className="font-semibold">Tax figures: verification pending</p>
-        <p className="mt-2">The supplied 2026/27 figures are retained below. Access to official HMRC and Scottish Government guidance was blocked during review, so these figures have not been independently verified for this update. Complete that check before publication.</p>
+      <div className="rounded-lg border border-sky-200 bg-sky-50 p-5 text-sm text-sky-950">
+        <p className="font-semibold">2026/27 rates and thresholds checked on 14 December 2026</p>
+        <p className="mt-2">The calculator estimates annualised employment Income Tax and category A employee National Insurance. The official sources linked below explain the current rates; actual payroll deductions can differ because of pay-period calculations and personal circumstances.</p>
       </div>
       <nav aria-label="Income Tax guide contents" className="rounded-lg border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <p className="mb-3 font-semibold text-slate-900">In this guide</p>
