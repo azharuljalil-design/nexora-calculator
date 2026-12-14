@@ -3,27 +3,17 @@
 Source: user-approved `Pasted text(6).txt`, supplied November 2026.
 All 15 numbered sections and seven FAQ questions/answers are retained. No externally copied prose was used.
 
-## Publication blocker: official verification
+## Official-source review — completed 14 December 2026
 
-On 16 November 2026, requests to HMRC/GOV.UK and the Scottish Government were denied by the environment proxy: `Tunnel connection failed: 403 Forbidden` (curl: `CONNECT tunnel failed, response 403`). A second request using elevated network execution was also denied. Consequently, this update does **not** claim independent verification of the supplied figures. Keep the PR in draft and do not merge or publish until this review is complete. The page explicitly flags the pending verification.
+The calculator's 2026/27 Personal Allowance, UK and Scottish employment Income Tax bands, and category A employee National Insurance thresholds and rates were checked against current HMRC and Scottish Government guidance. The calculation engine's existing figures match those sources; no engine values or calculation behaviour needed changing.
 
-Review these figures against current official guidance; record the source and date, and raise any discrepancy with the user rather than silently changing approved figures or the engine:
+The other stated 2026/27 allowances and rates were checked against the linked official sources, including savings and dividend allowances, Class 4 National Insurance, Marriage Allowance, pension allowances, Gift Aid, ISAs, Capital Gains Tax, the High Income Child Benefit Charge, and Tax-Free Childcare. The £60,000 England example remains £11,432 Income Tax plus £3,210.60 annualised category A NI, giving £45,357.40 before excluded deductions.
 
-| Topic | Supplied figures requiring verification | Official source |
-| --- | --- | --- |
-| Personal Allowance | £12,570; £1 reduction per £2 above £100,000; zero at £125,140 | https://www.gov.uk/income-tax-rates |
-| England, Wales, Northern Ireland | 20% / 40% / 45%; gross boundaries £50,270 and £125,140, subject to allowance taper | https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027 |
-| Scotland | 19% / 20% / 21% / 42% / 45% / 48%; gross boundaries £16,537 / £29,526 / £43,662 / £75,000 / £125,140 | https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/ |
-| Savings and dividends | Savings allowances £1,000 / £500 / £0; dividend allowance £500 and rates 10.75% / 35.75% / 39.35% | https://www.gov.uk/apply-tax-free-interest-on-savings and https://www.gov.uk/tax-on-dividends |
-| Employee NI | Category A: 8% between £12,570 and £50,270; 2% above | https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027 |
-| Self-employed NI | Class 4: 6% / 2% at £12,570 / £50,270; Class 2 eligibility wording | https://www.gov.uk/self-employed-national-insurance-rates |
-| Other allowances | Marriage Allowance £1,260 transfer / £252 saving; trading and property allowances £1,000 each | https://www.gov.uk/marriage-allowance and https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income |
-| Gift Aid | 25p reclaimed per £1 donation, subject to sufficient tax paid | https://www.gov.uk/donating-to-charity/gift-aid |
-| ISA | £20,000 annual allowance | https://www.gov.uk/individual-savings-accounts |
-| CGT | £3,000 individual exemption; general rates 18% / 24% | https://www.gov.uk/capital-gains-tax/allowances and https://www.gov.uk/capital-gains-tax/rates |
-| Family support | Child Benefit charge £60,000–£80,000 adjusted net income; childcare £2 government contribution per £8 | https://www.gov.uk/child-benefit-tax-charge and https://www.gov.uk/tax-free-childcare |
+Two outdated statements were corrected:
+- Working-from-home employee tax relief is not available for 2026/27; eligible claims for earlier years may still be possible.
+- Child Tax Credit and Working Tax Credit ended on 5 April 2025, and new claims cannot be made.
 
-Also verify 2026/27 eligibility wording for employee working-from-home relief, legacy tax credits, pension relief and self-employed NI credits. These descriptions are retained from the approved article and remain unverified. The NI table uses annual estimates: its supplied £12,570 boundary wording is not a pay-period payroll calculation. No figure was silently corrected.
+The article now links to the authoritative sources used for these checks. The guide remains general information; its calculator still excludes savings, dividends, pensions, benefits, self-employment and other tax adjustments. This review does not claim to cover tax circumstances outside those stated.
 
 ## Editorial adjustments
 
