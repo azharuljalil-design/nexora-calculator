@@ -26,9 +26,9 @@ export function IncomeTaxArticle() {
   return (
     <article className="min-w-0 space-y-8 text-base leading-7 text-slate-700" aria-label="UK Income Tax guide for 2026/27">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: incomeTaxFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-        <p className="font-semibold">Tax figures: verification pending</p>
-        <p className="mt-2">The supplied 2026/27 figures are retained below. Access to official HMRC and Scottish Government guidance was blocked during review, so these figures have not been independently verified for this update. Complete that check before publication.</p>
+      <div className="rounded-lg border border-sky-200 bg-sky-50 p-5 text-sm text-sky-950">
+        <p className="font-semibold">2026/27 rates and thresholds checked on 14 December 2026</p>
+        <p className="mt-2">The calculator estimates annualised employment Income Tax and category A employee National Insurance. The official sources linked below explain the current rates; actual payroll deductions can differ because of pay-period calculations and personal circumstances.</p>
       </div>
       <nav aria-label="Income Tax guide contents" className="rounded-lg border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <p className="mb-3 font-semibold text-slate-900">In this guide</p>
@@ -42,12 +42,25 @@ export function IncomeTaxArticle() {
         </section>
       ))}
       <aside className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-5 text-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Official sources for verification</h2>
+        <h2 className="text-lg font-semibold text-slate-900">Official sources</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027">HMRC: 2026/27 employer rates and thresholds</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/">Scottish Government: 2026/27 Income Tax rates and bands</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/income-tax-rates">HMRC: Income Tax rates and Personal Allowance</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-on-dividends">HMRC: tax on dividends</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free">HMRC: tax on savings interest</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/self-employed-national-insurance-rates">HMRC: self-employed National Insurance</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income">HMRC: property and trading allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/marriage-allowance">HMRC: Marriage Allowance</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates">HMRC: pension tax relief and allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/donating-to-charity/gift-aid">HMRC: Gift Aid</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/individual-savings-accounts">HMRC: Individual Savings Accounts</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances">HMRC: Capital Gains Tax rates and allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/child-benefit-tax-charge">HMRC: High Income Child Benefit Charge</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-free-childcare">GOV.UK: Tax-Free Childcare</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-credits-have-ended">HMRC: tax credits ended</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-relief-for-employees/working-at-home">HMRC: working from home expenses</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/self-assessment-tax-returns/deadlines">HMRC: Self Assessment deadlines</a></li>
         </ul>
       </aside>
       <aside className="space-y-3 border-t border-slate-200 pt-6">

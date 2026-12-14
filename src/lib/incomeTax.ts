@@ -1,4 +1,4 @@
-/** Employment income only. Sources reviewed 2026-11-02:
+/** Employment income only. Sources reviewed 2026-12-14:
  * https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
  * https://www.gov.uk/income-tax-rates
  * https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/
