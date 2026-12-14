@@ -52,13 +52,14 @@ export function CompoundInterestArticle() {
           {section.title.startsWith("Frequently asked") ? <div className="space-y-3">{compoundInterestFaqs.map(faq => <details key={faq.question} className="rounded-xl border border-slate-200 bg-white px-4 py-3"><summary className="cursor-pointer py-1 font-semibold text-slate-900"><h3 className="inline">{faq.question}</h3></summary><p className="mt-3">{faq.answer}</p></details>)}</div> : section.title === "Explore related financial calculators" ? <><p>Compare scenarios using these NexoraCalculator financial tools. Each calculator has its own assumptions and supported features.</p><ul className="grid gap-3 sm:grid-cols-2">{relatedCalculators.map(([slug, name]) => <li key={slug}><Link className="inline-block rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-primary hover:bg-slate-50" href={`/calculators/${slug}`}>{name}</Link></li>)}</ul></> : section.blocks.map((block, index) => <ArticleBlock key={index} block={block} />)}
         </section>
       ))}
-      <aside className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950" aria-label="UK savings information review">
-        <h2 className="text-lg font-semibold">UK savings information: verification pending</h2>
-        <p>The general ISA, savings-tax and AER explanations have not been independently verified against current authoritative guidance for this update because source access was blocked. No tax rates or ISA allowance figures have been added. Check current guidance and account terms before relying on these explanations.</p>
+      <aside className="space-y-3 rounded-xl border border-sky-200 bg-sky-50 p-5 text-sm text-sky-950" aria-label="UK savings information review">
+        <h2 className="text-lg font-semibold">UK savings and tax references checked on 14 December 2026</h2>
+        <p>The savings-tax and ISA information below is general guidance. This calculator uses the rate, compounding frequency and payment timing you enter; an advertised AER includes the effect of compounding over a year. Actual returns, tax and account terms can differ.</p>
         <ul className="list-disc space-y-2 pl-5">
           <li><a className="underline" href="https://www.gov.uk/individual-savings-accounts">GOV.UK: Individual Savings Accounts</a></li>
-          <li><a className="underline" href="https://www.gov.uk/apply-tax-free-interest-on-savings">HMRC: tax on savings interest</a></li>
-          <li><a className="underline" href="https://www.moneyhelper.org.uk/en/savings/types-of-savings/savings-accounts">MoneyHelper: savings accounts</a></li>
+          <li><a className="underline" href="https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free">HMRC: tax on savings interest</a></li>
+          <li><a className="underline" href="https://www.moneyhelper.org.uk/en/savings/how-to-save/interest-rates-explained">MoneyHelper: interest rates explained</a></li>
+          <li><a className="underline" href="https://www.ukfinance.org.uk/policy-and-guidance/guidance/annual-equivalent-rate-aer-practice-note">UK Finance and BSA: Annual Equivalent Rate practice note</a></li>
         </ul>
       </aside>
     </article>
