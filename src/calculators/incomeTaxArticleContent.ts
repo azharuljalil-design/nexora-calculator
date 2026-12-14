@@ -1,4 +1,4 @@
-// Approved article content, supplied November 2026. Figures await official-source verification.
+// Educational guide content. 2026/27 figures checked against official sources on 2026-12-14.
 export type IncomeTaxArticleBlock =
   | { kind: "paragraph" | "heading"; text: string }
   | { kind: "list"; ordered: boolean; items: string[] }
@@ -377,7 +377,7 @@ export const incomeTaxArticleSections: { id: string; title: string; blocks: Inco
       },
       {
         "kind": "paragraph",
-        "text": "Eligible self-employed individuals with lower profits may receive National Insurance credits or choose to pay voluntary Class 2 contributions."
+        "text": "If your 2026/27 profits are at least £7,105, Class 2 contributions are treated as paid for your National Insurance record and you do not pay them. Below £7,105, you do not have to pay, but you may choose to pay voluntary Class 2 contributions at £3.65 a week, subject to eligibility."
       },
       {
         "kind": "paragraph",
@@ -492,7 +492,7 @@ export const incomeTaxArticleSections: { id: string; title: string; blocks: Inco
           "Required uniforms and specialist work clothing.",
           "Certain work-related travel expenses.",
           "Eligible tools and equipment.",
-          "Qualifying working-from-home expenses."
+          "Other qualifying job expenses. Employees cannot claim Income Tax relief for working from home in 2026/27."
         ]
       },
       {
@@ -501,7 +501,7 @@ export const incomeTaxArticleSections: { id: string; title: string; blocks: Inco
       },
       {
         "kind": "paragraph",
-        "text": "Expenses must meet HMRC's eligibility conditions."
+        "text": "Expenses must meet HMRC's eligibility conditions. Eligible claims for working-from-home expenses from earlier tax years may still be possible within the applicable time limit."
       },
       {
         "kind": "heading",
@@ -656,11 +656,11 @@ export const incomeTaxArticleSections: { id: string; title: string; blocks: Inco
     "blocks": [
       {
         "kind": "paragraph",
-        "text": "The UK does not have the same tax-credit system as the United States."
+        "text": "Child Tax Credit and Working Tax Credit ended on 5 April 2025, and new claims cannot be made."
       },
       {
         "kind": "paragraph",
-        "text": "Financial support for eligible individuals and families may be available through benefits, tax credits and other government schemes."
+        "text": "Eligible people may be able to claim Universal Credit, Pension Credit or other benefits, depending on their circumstances."
       },
       {
         "kind": "heading",
@@ -865,7 +865,7 @@ export const incomeTaxArticleSections: { id: string; title: string; blocks: Inco
       },
       {
         "kind": "paragraph",
-        "text": "Supplied article: November 2026. Tax year: 2026/27. Official-source verification is pending; see the verification note above."
+        "text": "Tax year: 2026/27. Tax rates and thresholds are checked against the official sources linked on this page. This guide is for general information and does not replace checking HMRC guidance for your circumstances."
       }
     ]
   }
