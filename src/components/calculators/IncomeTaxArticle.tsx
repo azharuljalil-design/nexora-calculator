@@ -42,12 +42,25 @@ export function IncomeTaxArticle() {
         </section>
       ))}
       <aside className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-5 text-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Official sources for verification</h2>
+        <h2 className="text-lg font-semibold text-slate-900">Official sources</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027">HMRC: 2026/27 employer rates and thresholds</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/">Scottish Government: 2026/27 Income Tax rates and bands</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/income-tax-rates">HMRC: Income Tax rates and Personal Allowance</a></li>
           <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-on-dividends">HMRC: tax on dividends</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free">HMRC: tax on savings interest</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/self-employed-national-insurance-rates">HMRC: self-employed National Insurance</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income">HMRC: property and trading allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/marriage-allowance">HMRC: Marriage Allowance</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates">HMRC: pension tax relief and allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/donating-to-charity/gift-aid">HMRC: Gift Aid</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/individual-savings-accounts">HMRC: Individual Savings Accounts</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances">HMRC: Capital Gains Tax rates and allowances</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/child-benefit-tax-charge">HMRC: High Income Child Benefit Charge</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-free-childcare">GOV.UK: Tax-Free Childcare</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-credits-have-ended">HMRC: tax credits ended</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/tax-relief-for-employees/working-at-home">HMRC: working from home expenses</a></li>
+          <li><a className="text-blue-700 underline" href="https://www.gov.uk/self-assessment-tax-returns/deadlines">HMRC: Self Assessment deadlines</a></li>
         </ul>
       </aside>
       <aside className="space-y-3 border-t border-slate-200 pt-6">
